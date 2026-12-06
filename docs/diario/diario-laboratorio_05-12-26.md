@@ -15,8 +15,7 @@
   - Seção 4: frase com o repositório público do laboratório;
   - Discussão: retirada a frase que ligava os resultados a Reedy (2023), que a banca considerou forçada. Reedy continua citado na Seção 2.4;
   - Garfinkel (2007a): páginas 77–84, mês e endereço permanente no repositório da Naval Postgraduate School (hdl.handle.net/10945/44248). As páginas coincidem em várias citações revisadas por pares (por exemplo, Forensic Science International e ACM);
-  - Santos Junior et al. (2026), trabalho do orientador: incluído só na lista de referências, com `
-ocite`, como pedido.
+  - Santos Junior et al. (2026), trabalho do orientador: incluído só na lista de referências, com `\nocite`, como pedido.
 - Toda citação tem entrada no `.bib`, e toda entrada é citada. A compilação é feita no Overleaf (`paper/overleaf_versao-final.zip`).
 
 ### Repositório público
