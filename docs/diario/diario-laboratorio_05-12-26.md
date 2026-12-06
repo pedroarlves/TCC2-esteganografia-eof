@@ -10,11 +10,13 @@
 - `paper/versao-1/` foi mantida como a versão apresentada à banca.
 - Alterações:
   - título: "Estudo de Aspectos da Esteganografia como Técnica Anti-Forense para Ocultação de Áudio em Arquivos de Imagem e Documentos";
-  - Seção 2.2: frase sobre a ocultação por obscuridade estrutural, com citação de Sloan e Hernandez-Castro (2015), que analisam ferramentas que injetam dados após o fim do arquivo (*EOF injection*);
+  - Seção 2.2: justificativa do termo esteganografia pelo propósito, a comunicação em que a própria existência da mensagem é secreta (Fridrich, 2009, p. 3; Sloan e Hernandez-Castro, 2015), e não pela técnica de inserção. Sloan e Hernandez-Castro (2015) identificam a *EOF injection* como um dos três algoritmos de inserção usados por ferramentas de esteganografia de vídeo, embora insegura. A expressão "obscuridade estrutural" foi descartada por não ter base na literatura;
   - Seção 2.4: frase sobre a ABNT NBR ISO/IEC 27037 e a ISO/IEC 27042;
   - Seção 4: frase com o repositório público do laboratório;
   - Discussão: retirada a frase que ligava os resultados a Reedy (2023), que a banca considerou forçada. Reedy continua citado na Seção 2.4;
-  - Garfinkel (2007a): mês e identificador DTIC ADA576161. As páginas não foram confirmadas em fonte primária.
+  - Garfinkel (2007a): páginas 77–84, mês e endereço permanente no repositório da Naval Postgraduate School (hdl.handle.net/10945/44248). As páginas coincidem em várias citações revisadas por pares (por exemplo, Forensic Science International e ACM);
+  - Santos Junior et al. (2026), trabalho do orientador: incluído só na lista de referências, com `
+ocite`, como pedido.
 - Toda citação tem entrada no `.bib`, e toda entrada é citada. A compilação é feita no Overleaf (`paper/overleaf_versao-final.zip`).
 
 ### Repositório público
@@ -33,10 +35,11 @@
 - Sloan, T.; Hernandez-Castro, J. (2015). Forensic Analysis of Video Steganography Tools. *PeerJ Computer Science*, 1, e7. DOI: 10.7717/peerj-cs.7.
 - ABNT NBR ISO/IEC 27037:2013. Diretrizes para identificação, coleta, aquisição e preservação de evidência digital.
 - ISO/IEC 27042:2015. Guidelines for the analysis and interpretation of digital evidence.
-- Garfinkel, S. L. (2007). Anti-Forensics: Techniques, Detection and Countermeasures. ICIW, Monterey. DTIC ADA576161.
+- Garfinkel, S. L. (2007). Anti-Forensics: Techniques, Detection and Countermeasures. ICIW, Monterey, pp. 77–84. http://hdl.handle.net/10945/44248.
+- Fridrich, J. (2009). Steganography in Digital Media: Principles, Algorithms, and Applications. Cambridge University Press (definição na p. 3).
+- Santos Junior, J. B. dos; Brene, C. R.; Brene, B. B.; Shinma, R. A. (2026). Violence as a Service (VaaS) e Crime as a Service (CaaS). XXVIII Congresso Nacional de Criminalística, Gramado, RS.
 
 ## Próximos passos
 - Compilar a versão final no Overleaf e conferir as páginas.
 - Decisão: a mediana do PNG no EXP004 fica como está no artigo (0,2 ms), sem a correção sugerida no diário de 27/11.
-- Citar no artigo a referência do orientador (Santos Junior et al., 2026), pedida para a versão final.
 - Enviar a versão final ao orientador para validação e autorização da entrega.

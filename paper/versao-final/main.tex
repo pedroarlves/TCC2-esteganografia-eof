@@ -75,7 +75,7 @@ O restante do texto está organizado da seguinte forma: a Seção~\ref{sec:refer
 
 \subsection{Esteganografia e esteganálise}
 
-A esteganografia consiste em ocultar informações dentro de arquivos aparentemente legítimos. \cite{karampidis:2018} revisam técnicas de esteganálise aplicadas à perícia digital, em grande parte voltadas à detecção de alterações estatísticas no conteúdo de imagens. A esteganografia EOF difere desse cenário: os pixels e o conteúdo do documento não são alterados, e os dados ocultos ficam fora da estrutura interpretada pelo leitor. Embora não modifique o conteúdo do portador, como fazem as técnicas de substituição do bit menos significativo (LSB), o mecanismo enquadra-se como esteganografia pelo princípio da ocultação por obscuridade estrutural, já que os interpretadores padrão ignoram o excedente e o portador mantém a aparência legítima; ferramentas de esteganografia que injetam os dados após o fim do arquivo (\emph{EOF injection}) são analisadas, por exemplo, por \cite{sloan:2015}. Por isso, métodos estatísticos aplicados aos pixels não são, em princípio, adequados para esse caso, que exige a interpretação da estrutura binária do arquivo.
+A esteganografia consiste em ocultar informações dentro de arquivos aparentemente legítimos. \cite{karampidis:2018} revisam técnicas de esteganálise aplicadas à perícia digital, em grande parte voltadas à detecção de alterações estatísticas no conteúdo de imagens. A esteganografia EOF difere desse cenário: os pixels e o conteúdo do documento não são alterados, e os dados ocultos ficam fora da estrutura interpretada pelo leitor. A esteganografia é definida por seu propósito, a comunicação oculta em que a própria existência da mensagem é mantida em segredo \cite{fridrich:2009,sloan:2015}, e não por uma técnica específica de inserção. Assim, embora não modifique o conteúdo do portador, como fazem as técnicas de substituição do bit menos significativo (LSB), a anexação de dados após o fim do arquivo (\emph{EOF injection}) é identificada por \cite{sloan:2015} como um dos algoritmos de inserção empregados por ferramentas de esteganografia, ainda que considerada insegura, por ser facilmente detectável. Por isso, métodos estatísticos aplicados aos pixels não são, em princípio, adequados para esse caso, que exige a interpretação da estrutura binária do arquivo.
 
 \subsection{Fim lógico em JPEG, PNG e PDF}
 
@@ -379,6 +379,7 @@ Como trabalhos futuros, destacam-se: a avaliação de documentos PDF com assinat
 
 Em atendimento aos arts.~6º a 9º do Regulamento de TCC do curso, declara-se o uso das seguintes ferramentas de Inteligência Artificial: \textbf{ChatGPT} (OpenAI), utilizado como apoio na organização inicial das ideias, estruturação do trabalho, esclarecimento de dúvidas e revisão textual; e \textbf{Claude} (Anthropic, modelo Claude Opus 5.5, por meio do Claude Code), utilizado para correção ortográfica e gramatical, revisão de clareza textual e identificação de inconsistências na redação. O autor revisou o conteúdo resultante desse apoio e permanece integralmente responsável pela veracidade das informações, pelos dados e resultados apresentados e pela adequação às normas acadêmicas.
 
+\nocite{santosjunior:2026}
 \bibliographystyle{sbc}
 \bibliography{referencias}
 
