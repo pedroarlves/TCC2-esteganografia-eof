@@ -1,0 +1,51 @@
+SOBRE:
+    PDF04: linearizado
+
+TRATAMENTO:
+                                            
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ qpdf --linearize corpus/original/pdf/PDF01.pdf corpus/original/pdf/PDF04.pdf
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ F=corpus/original/pdf/PDF04.pdf
+    file "$F"
+    pdfinfo "$F"
+    qpdf --check "$F"
+    tail -c 48 "$F" | xxd
+    python3 -c "import sys;d=open(sys.argv[1],'rb').read();p=d.rfind(b'%%EOF');print('%%EOF:',d.count(b'%%EOF'),'| posicoes:',[i for i in range(len(d)) if d.startswith(b'%%EOF',i)],'| bytes apos o ultimo %%EOF:',d[p+5:])" "$F"
+    sha256sum "$F"; stat -c '%s bytes' "$F"
+    chmod 444 "$F"
+    corpus/original/pdf/PDF04.pdf: PDF document, version 1.7
+    Creator:         TeX
+    Producer:        pdfTeX-1.40.29
+    CreationDate:    Wed Oct 21 02:04:55 2026 -03
+    ModDate:         Wed Oct 21 02:04:55 2026 -03
+    Custom Metadata: yes
+    Metadata Stream: no
+    Tagged:          no
+    UserProperties:  no
+    Suspects:        no
+    Form:            none
+    JavaScript:      no
+    Pages:           1
+    Encrypted:       no
+    Page size:       595.276 x 841.89 pts (A4)
+    Page rot:        0
+    File size:       16703 bytes
+    Optimized:       yes
+    PDF version:     1.7
+    checking corpus/original/pdf/PDF04.pdf
+    PDF Version: 1.7
+    File is not encrypted
+    File is linearized
+    No syntax or stream encoding errors found; the file may still contain
+    errors that qpdf cannot detect
+    00000000: 7265 616d 0a65 6e64 6f62 6a0a 2020 2020  ream.endobj.    
+    00000010: 2020 2020 2020 2020 2020 200a 7374 6172             .star
+    00000020: 7478 7265 660a 3231 360a 2525 454f 460a  txref.216.%%EOF.
+    %%EOF: 1 | posicoes: [16697] | bytes apos o ultimo %%EOF: b'\n'
+    a320d6f390162fd02095890fdf3708d605da8fb3cfce96df4a913c1e53b81fae  corpus/original/pdf/PDF04.pdf
+    16703 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 

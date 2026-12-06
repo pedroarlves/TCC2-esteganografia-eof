@@ -1,0 +1,56 @@
+SOBRE:
+    PDF03: atualização incremental. É o caso mais importante: dois %%EOF legítimos
+
+TRATAMENTO:
+
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ python3 -c "
+    from pypdf import PdfWriter
+    w = PdfWriter('corpus/original/pdf/PDF01.pdf', incremental=True)
+    w.add_metadata({'/Title': 'PDF03 - atualizacao incremental'})
+    w.write('corpus/original/pdf/PDF03.pdf')"
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ F=corpus/original/pdf/PDF03.pdf
+    file "$F"
+    pdfinfo "$F"
+    qpdf --check "$F"
+    tail -c 48 "$F" | xxd
+    python3 -c "import sys;d=open(sys.argv[1],'rb').read();p=d.rfind(b'%%EOF');print('%%EOF:',d.count(b'%%EOF'),'| posicoes:',[i for i in range(len(d)) if d.startswith(b'%%EOF',i)],'| bytes apos o ultimo %%EOF:',d[p+5:])" "$F"
+    sha256sum "$F"; stat -c '%s bytes' "$F"
+    chmod 444 "$F"
+    corpus/original/pdf/PDF03.pdf: PDF document, version 1.7
+    Title:           PDF03 - atualizacao incremental
+    Creator:         TeX
+    Producer:        pdfTeX-1.40.29
+    CreationDate:    Wed Oct 21 02:04:55 2026 -03
+    ModDate:         Wed Oct 21 02:04:55 2026 -03
+    Custom Metadata: yes
+    Metadata Stream: no
+    Tagged:          no
+    UserProperties:  no
+    Suspects:        no
+    Form:            none
+    JavaScript:      no
+    Pages:           1
+    Encrypted:       no
+    Page size:       595.276 x 841.89 pts (A4)
+    Page rot:        0
+    File size:       16568 bytes
+    Optimized:       no
+    PDF version:     1.7
+    WARNING: corpus/original/pdf/PDF03.pdf: xref entry for the xref stream itself is missing - a common error handled correctly by qpdf and most other applications
+    checking corpus/original/pdf/PDF03.pdf
+    PDF Version: 1.7
+    File is not encrypted
+    File is not linearized
+    qpdf: operation succeeded with warnings
+    00000000: d362 0000 011a 006a 0a65 6e64 7374 7265  .b.....j.endstre
+    00000010: 616d 0a65 6e64 6f62 6a0a 7374 6172 7478  am.endobj.startx
+    00000020: 7265 660a 3136 3239 350a 2525 454f 460a  ref.16295.%%EOF.
+    %%EOF: 2 | posicoes: [15908, 16562] | bytes apos o ultimo %%EOF: b'\n'
+    19b0b83c93c785ea890ebbd0ed3986f030b5dae2ec1efcbbbb48d8fcb2fcc21a  corpus/original/pdf/PDF03.pdf
+    16568 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 

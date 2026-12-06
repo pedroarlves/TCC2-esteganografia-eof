@@ -1,0 +1,39 @@
+nome original: Screenshot_2026-10-20_09_06_57.png
+nome original2: print.png
+nome original2: print.ppm
+foi realizado um print da area de trabalho, originalmente esta em png e foi codificado magick para transformar em ppm e com "cjpeg" para transformar em jpeg
+
+    
+
+realizado:                                                                                                                                           
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ magick print.png print.ppm
+    cjpeg -quality 90 print.ppm > corpus/original/jpeg/JPEG04.jpg
+    rm print.ppm
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ cd ~/Documentos/TCC2
+    F=corpus/original/jpeg/JPEG04.jpg
+    file "$F"
+    exiftool -Make -Model -ImageSize -ThumbnailLength -MPF:NumberOfImages -GPS:all "$F"
+    jpeginfo -c "$F"
+    xxd "$F" | tail -2
+    python3 -c "import sys;d=open(sys.argv[1],'rb').read();print('FF D9:',d.count(b'\xff\xd9'),'| FF D8 FF:',d.count(b'\xff\xd8\xff'),'| termina em FFD9:',d.endswith(b'\xff\xd9'))" "$F"
+    sha256sum "$F"; stat -c '%s bytes' "$F"
+    chmod 444 "$F"
+
+    corpus/original/jpeg/JPEG04.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 1920x1080, components 3
+    Image Size                      : 1920x1080
+    corpus/original/jpeg/JPEG04.jpg  1920 x 1080 24bit N JFIF                      120474 OK      
+    0001d680: 1451 4005 1451 4005 1451 4005 1451 4005  .Q@..Q@..Q@..Q@.
+    0001d690: 1451 4005 1451 401f ffd9                 .Q@..Q@...
+    FF D9: 1 | FF D8 FF: 1 | termina em FFD9: True
+    e1c5917ed36ff1416f7a244d4f5a678cfafe3f12b82c7f2e10c5fa8165cd75d5  corpus/original/jpeg/JPEG04.jpg
+    120474 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 
+
+
+Variação que ele traz:
+    Outro codificador, conteúdo sintético, sem câmera

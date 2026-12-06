@@ -1,0 +1,14 @@
+
+Para ir mais rápido hoje: um bloco de verificação reutilizável
+
+Para cada portador novo, troque só o F= e rode tudo de uma vez. Depois cole a saída no sobre/:
+
+cd ~/Documentos/TCC2
+F=corpus/original/jpeg/JPEG03.jpg
+file "$F"
+exiftool -Make -Model -ImageSize -ThumbnailLength -MPF:NumberOfImages -GPS:all "$F"
+jpeginfo -c "$F"
+xxd "$F" | tail -2
+python3 -c "import sys;d=open(sys.argv[1],'rb').read();print('FF D9:',d.count(b'\xff\xd9'),'| FF D8 FF:',d.count(b'\xff\xd8\xff'),'| termina em FFD9:',d.endswith(b'\xff\xd9'))" "$F"
+sha256sum "$F"; stat -c '%s bytes' "$F"
+chmod 444 "$F"

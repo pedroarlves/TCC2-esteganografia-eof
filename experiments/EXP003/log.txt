@@ -1,0 +1,86 @@
+== EXP005 - 2026-10-21 19:46:42
+Python 3.14.8 | base64 (GNU coreutils) 9.10 | executa.py 3c7998d8ffcae992 | analisador.py 11f7061e7eee136f
+JPEG01_clean           python=True base64=True analise_igual=True id3_bruto=True
+JPEG01_mp3_long        python=True base64=True analise_igual=True id3_bruto=True
+JPEG01_mp3_short       python=True base64=True analise_igual=True id3_bruto=True
+JPEG01_non_mp3         python=True base64=True analise_igual=True id3_bruto=True
+JPEG02_clean           python=True base64=True analise_igual=True id3_bruto=True
+JPEG02_mp3_long        python=True base64=True analise_igual=True id3_bruto=True
+JPEG02_mp3_short       python=True base64=True analise_igual=True id3_bruto=True
+JPEG02_non_mp3         python=True base64=True analise_igual=True id3_bruto=True
+JPEG03_clean           python=True base64=True analise_igual=True id3_bruto=True
+JPEG03_mp3_long        python=True base64=True analise_igual=True id3_bruto=True
+JPEG03_mp3_short       python=True base64=True analise_igual=True id3_bruto=True
+JPEG03_non_mp3         python=True base64=True analise_igual=True id3_bruto=True
+JPEG04_clean           python=True base64=True analise_igual=True id3_bruto=True
+JPEG04_mp3_long        python=True base64=True analise_igual=True id3_bruto=True
+JPEG04_mp3_short       python=True base64=True analise_igual=True id3_bruto=True
+JPEG04_non_mp3         python=True base64=True analise_igual=True id3_bruto=True
+JPEG05_clean           python=True base64=True analise_igual=True id3_bruto=True
+JPEG05_mp3_long        python=True base64=True analise_igual=True id3_bruto=True
+JPEG05_mp3_short       python=True base64=True analise_igual=True id3_bruto=True
+JPEG05_non_mp3         python=True base64=True analise_igual=True id3_bruto=True
+PDF01_clean            python=True base64=True analise_igual=True id3_bruto=False
+PDF01_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PDF01_mp3_short        python=True base64=True analise_igual=True id3_bruto=True
+PDF01_non_mp3          python=True base64=True analise_igual=True id3_bruto=False
+PDF02_clean            python=True base64=True analise_igual=True id3_bruto=False
+PDF02_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PDF02_mp3_short        python=True base64=True analise_igual=True id3_bruto=True
+PDF02_non_mp3          python=True base64=True analise_igual=True id3_bruto=False
+PDF03_clean            python=True base64=True analise_igual=True id3_bruto=False
+PDF03_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PDF03_mp3_short        python=True base64=True analise_igual=True id3_bruto=False
+PDF03_non_mp3          python=True base64=True analise_igual=True id3_bruto=False
+PDF04_clean            python=True base64=True analise_igual=True id3_bruto=False
+PDF04_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PDF04_mp3_short        python=True base64=True analise_igual=True id3_bruto=True
+PDF04_non_mp3          python=True base64=True analise_igual=True id3_bruto=False
+PDF05_clean            python=True base64=True analise_igual=True id3_bruto=True
+PDF05_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PDF05_mp3_short        python=True base64=True analise_igual=True id3_bruto=True
+PDF05_non_mp3          python=True base64=True analise_igual=True id3_bruto=True
+PNG01_clean            python=True base64=True analise_igual=True id3_bruto=False
+PNG01_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PNG01_mp3_short        python=True base64=True analise_igual=True id3_bruto=False
+PNG01_non_mp3          python=True base64=True analise_igual=True id3_bruto=False
+PNG02_clean            python=True base64=True analise_igual=True id3_bruto=True
+PNG02_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PNG02_mp3_short        python=True base64=True analise_igual=True id3_bruto=True
+PNG02_non_mp3          python=True base64=True analise_igual=True id3_bruto=True
+PNG03_clean            python=True base64=True analise_igual=True id3_bruto=False
+PNG03_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PNG03_mp3_short        python=True base64=True analise_igual=True id3_bruto=True
+PNG03_non_mp3          python=True base64=True analise_igual=True id3_bruto=False
+PNG04_clean            python=True base64=True analise_igual=True id3_bruto=True
+PNG04_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PNG04_mp3_short        python=True base64=True analise_igual=True id3_bruto=True
+PNG04_non_mp3          python=True base64=True analise_igual=True id3_bruto=True
+PNG05_clean            python=True base64=True analise_igual=True id3_bruto=False
+PNG05_mp3_long         python=True base64=True analise_igual=True id3_bruto=True
+PNG05_mp3_short        python=True base64=True analise_igual=True id3_bruto=False
+PNG05_non_mp3          python=True base64=True analise_igual=True id3_bruto=False
+# EXP005 — métricas
+
+Mensagens: 60 (uma por amostra das variantes clean, mp3_short, mp3_long, non_mp3).
+
+| Verificação | Resultado |
+|---|---:|
+| Anexo extraído (parser email) com SHA-256 igual ao original | 60 / 60 |
+| Anexo extraído (awk + base64 -d) com SHA-256 igual ao original | 60 / 60 |
+| Análise estrutural do extraído igual à do original | 60 / 60 |
+| Tamanho médio da mensagem / tamanho do anexo | 1.351 |
+
+### Busca de assinatura na mensagem EML bruta (sem decodificar o MIME)
+
+No base64, os bytes `ID3` viram `SUQz`, `lEMw` ou `JRDM`, conforme o alinhamento. Encontrar o texto
+`ID3` na mensagem bruta é coincidência do alfabeto base64, como mostram as mensagens sem MP3.
+
+| Grupo | `ID3` na mensagem bruta | `entropia.py` aponta MP3 |
+|---|---:|---:|
+| com MP3 (mp3_short, mp3_long) | 27 / 30 | 27 / 30 |
+| sem MP3 (clean, non_mp3) | 16 / 30 | 16 / 30 |
+
+Tipos MIME atribuídos: application/pdf, image/jpeg, image/png.
+Codificação: base64.
+

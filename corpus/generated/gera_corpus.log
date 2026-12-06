@@ -1,0 +1,122 @@
+== gera_corpus.sh - 2026-10-21 18:18:31
+anexa: be951b77215f42528f4d348011c57e26f2fdd65ea86f7fca35ecef8c41eef877  tools/custom/anexa.c
+JPEG01_clean              2646448 bytes  e404f43a618faabdfc357b7ec91ee6e3ebfe3fdb8d87832b728ad18ef0448ad6
+JPEG01_mp3_short          2727575 bytes  b684cefe3f900d68e5284b85a69604bb45c9cee113a58f1e9779621e75e0f521
+JPEG01_mp3_long           3127562 bytes  c96d62406f365453664cb9bc49236ec17b26761c63282dbdf928e976e500a1c2
+JPEG01_non_mp3            2727575 bytes  784aa748e5d4fceba953a52a4ed1adb41ef01431e3cc7c1438e2f6facf4bd824
+JPEG02_clean              2150294 bytes  7e9c91ecd51c73384dc8292c0bdab82bfacdb9ec50b8a59311b8a9f78cb37b41
+JPEG02_mp3_short          2231421 bytes  a3ef9ad3e994e2f9a9e12e8f6d4d820977e2cbcc546891c58d0891437defe557
+JPEG02_mp3_long           2631408 bytes  68d07492d14140b54a625c2339481819df5e970f27995707c205df68a2a789fd
+JPEG02_non_mp3            2231421 bytes  d6bb24ec8bc48198efe9bc0bf01ba0e224b8b23ca458e4bd301c711943e98114
+JPEG03_clean              2069728 bytes  1c40f29d4624b527cad3a585d5180bcce2e9208a18552378c577ff18a1b3d531
+JPEG03_mp3_short          2150855 bytes  237d7fc6c376f411c31c15d6e7c5a8b5713a40ec5300580da8f86c98d3d9f104
+JPEG03_mp3_long           2550842 bytes  e8840ce5c936b289525fb1b3fb424f9de0376d7b7b618c793b493bfab588e1b8
+JPEG03_non_mp3            2150855 bytes  e24274a4fdac28703626095c487b6c3d3a90fb262aa33fb293080bf1db861c2e
+JPEG04_clean               120474 bytes  e1c5917ed36ff1416f7a244d4f5a678cfafe3f12b82c7f2e10c5fa8165cd75d5
+JPEG04_mp3_short           201601 bytes  95d4c8567c79a530932567da32ed78a215bab0136418ddb6d941bb50dd6f7c08
+JPEG04_mp3_long            601588 bytes  3092d0a3bee9a213e903b8adba98d2ec5f58074f27471fae8b27a2f01bb5c153
+JPEG04_non_mp3             201601 bytes  82c3194360c17ea4fc1777236e3658b62d179996144499ad14fe4abebd7e3efe
+JPEG05_clean              7030146 bytes  74814bd75e45533f90551197fa08d23ea72392f6dde14b068fd571f33afb1b4c
+JPEG05_mp3_short          7111273 bytes  c1c0640f311f6cf1e4f95cbd1e7674721fa04f218809fdd91c61cc514176cad2
+JPEG05_mp3_long           7511260 bytes  8173330efc5581e608eab11b5e34535f8279b2a94f345b31b40894f596c397e4
+JPEG05_non_mp3            7111273 bytes  b7f9ca8bba1715acc54283d3f489aebefcf0025a6ae9de7003b8dd77279594ff
+PNG01_clean                382128 bytes  535b75f714123b37966dc8b440042510dc87a552bb16e58aae68e654ee5f0595
+PNG01_mp3_short            463255 bytes  4e3d1e5ca367cf989e01537f43373c29f22abfb7d96e96fa2098696e5900a9ac
+PNG01_mp3_long             863242 bytes  528fc9bb4084fbeb1355cf3ad74044255082cbfa16ee30772993225e66d2dcbb
+PNG01_non_mp3              463255 bytes  949c7e4a6dc2e2bdaffa467605c4c4f50fa35366c524931cd695cac74d70d510
+PNG02_clean                405426 bytes  212bc128fa100f0637123c2c885090b85a4779549262c541a413778f33d1ab5b
+PNG02_mp3_short            486553 bytes  125d95efbde455e2a1b17b7e00540c41545f4a87b1bfeb0bcbbb97b250bbe699
+PNG02_mp3_long             886540 bytes  b8de3b4a24b93e84546e94f02cd2ced54b794352b89d5e9b677dc2dc02454304
+PNG02_non_mp3              486553 bytes  4e08a1875aa8056665165dc94aa322193f65bdb67ccf187fc8b65f0bd28d1430
+PNG03_clean                375461 bytes  d104b61ce69d4c2ae667d9f311aea6a68f0c723681e65dfc4b18526dae52b987
+PNG03_mp3_short            456588 bytes  920350f5f5c0d0e06e9ded02ee5772674f4c4f243fae7fa927f21afe35d4e00b
+PNG03_mp3_long             856575 bytes  305a3208bcb73b5bbb9fcacd086a6cf1c453c8a2493a994646f75877fa66fba8
+PNG03_non_mp3              456588 bytes  2f5ffadc603cdc1fa0ab51887deae413ca280cc59957404e02ec6a8ced6720b6
+PNG04_clean                581769 bytes  7e4d38e0ab223fca8503c2bb338c22ab0ff8aa5b8d1113bca7713c527f8bcce2
+PNG04_mp3_short            662896 bytes  55627db70e7f8450ba369f715752db941a048c04510a5bd95f5882ea46b1a8ab
+PNG04_mp3_long            1062883 bytes  0c70ede58f6ef8008fa77fdd7f93354c87c1e4c3450e2322c2446c58db25bb66
+PNG04_non_mp3              662896 bytes  f1c1928d8b3f31d6783cebf157e3e30a0f12bdd32f78d09c3d38e12699696b82
+PNG05_clean                 16353 bytes  8e1f143067a2d2bff11561b4431c20e955a5f80ac8b2d15b0687dcd8af920592
+PNG05_mp3_short             97480 bytes  c71a213843ba32665ebd584e6520454ec8a41935d3b0f6f0010f1943354cc06c
+PNG05_mp3_long             497467 bytes  4f32d03397be7e7d01fdecd375d694cc36857a9892dfcb23f95ff45902a75184
+PNG05_non_mp3               97480 bytes  7bf02a24cda4c8acfa3d6407641bcc24f2911a79b2627ab86b9b9918d8940010
+PDF01_clean                 15914 bytes  523ca7b7c29baaeb41401a705351dc98c1774d7c48d4305643dc45ac66f91a4c
+PDF01_mp3_short             97041 bytes  971dd26cf5d2af9febcb730803f9483e47e8efeeb255f8ffcd1b166f3b353b7a
+PDF01_mp3_long             497028 bytes  ad1c3e06aeb4c83161d4fd160a1854664e86441780553282636e8a7b9f06138b
+PDF01_non_mp3               97041 bytes  83173e57e1cc38c6b8e442c32cc10f6b98238bdd9fa4e3aa699ddc60eae9aa6b
+PDF02_clean                 17929 bytes  34521b197f2cc85b39f18e5d2998dbed2b588ac1ea26e0f2ccb9ec5ed2744a0b
+PDF02_mp3_short             99056 bytes  90c6ca25802b7cb54267420899b06fd62ae860152d537d7905006f5cb1482df2
+PDF02_mp3_long             499043 bytes  6b631d0df6364358863198c1f5029fba3b92a623e07b25365f3f41959b86ba5c
+PDF02_non_mp3               99056 bytes  2fb3aad2541e64b7ca9d9edf30212706df2b8d6533462c917aa552a0c3a2ad90
+PDF03_clean                 16568 bytes  19b0b83c93c785ea890ebbd0ed3986f030b5dae2ec1efcbbbb48d8fcb2fcc21a
+PDF03_mp3_short             97695 bytes  08f21ff4bd825af3187b298be6dc1916a71eabe4bfe3a550d136e123fc881feb
+PDF03_mp3_long             497682 bytes  58ff84ce3cea5550104e99c73cc30eb61623d802490eac4bb7d6174698178779
+PDF03_non_mp3               97695 bytes  c69189d2860beb2762f50ab8687d484455a89ccd6e1cd846054aa8d8c01c0687
+PDF04_clean                 16703 bytes  a320d6f390162fd02095890fdf3708d605da8fb3cfce96df4a913c1e53b81fae
+PDF04_mp3_short             97830 bytes  914df2776b1e880283e6eb374bb4e140d272db5d7805b9064b447a9ff08499a9
+PDF04_mp3_long             497817 bytes  b6d9b62413abaf97bc3a41be7cc7c7b3893928bfc1887431cc007acae321bcc2
+PDF04_non_mp3               97830 bytes  eda05802bc857548eaa75613314232de8032dee16d4180415b0afddbbcfed196
+PDF05_clean                138198 bytes  e64c8e1dff0dd5b90e2968d0af74ae102d5fe0caf03f7642de7cf81df4f5e50c
+PDF05_mp3_short            219325 bytes  25e59940da13dcff4fda2d4de47e0c2750e40ddbe16a2350df14752f6fd01fa1
+PDF05_mp3_long             619312 bytes  b690e65ccd80af9f9287e7360ac98417924600ff1f24b7506e9fb75d7eaa3ef6
+PDF05_non_mp3              219325 bytes  86a8e538a9752a05f74a7f18ed596e0a71bc32dd7f412c23cc39f6274d91a69b
+== concluido: 60 arquivos
+== gera_variante.sh mp3_noid3_short - 2026-10-21 19:34:13
+anexa: be951b77215f42528f4d348011c57e26f2fdd65ea86f7fca35ecef8c41eef877  tools/custom/anexa.c
+JPEG01_mp3_noid3_short        2727531 bytes  e54b65cb9d59e7a7846fda1a3d9fc7a7cfc0806bed9e7679d25fdaf255d2383b
+JPEG02_mp3_noid3_short        2231377 bytes  a614b618642d8c8b678095cc5780dfb5f1e32ed161eb6689dbf8c8665b4abf66
+JPEG03_mp3_noid3_short        2150811 bytes  57d44a8337ca34d259a602b7b9fe6dad15f15b01b816376c9ea99561948df059
+JPEG04_mp3_noid3_short         201557 bytes  30d09e63847f3512b8d04d55f947cd17a7c040ecea991e2eb7aca7049c3a8478
+JPEG05_mp3_noid3_short        7111229 bytes  3fe0507dccd1b13b9d74fcdbcc7e2a8b8e98c4c375499263070fc4ca8879c276
+PDF01_mp3_noid3_short           96997 bytes  bcd1f1f70e698c4baf1ab02de2330a69134a9c8b58aa3eb6526f904d4aed4f56
+PDF02_mp3_noid3_short           99012 bytes  c18acbbaa24224b959490f0907390260b8773509cbcee3270e5f60b20d8d0f2d
+PDF03_mp3_noid3_short           97651 bytes  438df7235af11d0ef8d4069eeb73f0f158f57101abef6e01feb199159cbf4070
+PDF04_mp3_noid3_short           97786 bytes  c4142fbbe75d0c62385e83d72cbfa28265a6e82ef643e16e24033d4dc6596e8c
+PDF05_mp3_noid3_short          219281 bytes  02e551f0eeeb981ba4f80850059dfb827184cb726549b86f73a877aeba503c75
+PNG01_mp3_noid3_short          463211 bytes  fcd29d0e227fede85374507851e6e894e9034c140b9702acdaa2121a939ac828
+PNG02_mp3_noid3_short          486509 bytes  c049fd4a2b52c17971082e75cd91cd1a42dbb5cb1f9c91ccad2d62ce8c23debc
+PNG03_mp3_noid3_short          456544 bytes  3a2d0555994dc1699296f59b0e72748fe9c3e5cace7953cd5128c1200359b857
+PNG04_mp3_noid3_short          662852 bytes  7aa2c9b78d2f1c28098f47c5c283ae99c3788b847ebc10e1920f9352325f5539
+PNG05_mp3_noid3_short           97436 bytes  fe2df81322e6c05ccb7b24754ae3cd50b6f1fa68bba83280f0d37b688a4fd4f0
+== concluido: mp3_noid3_short (15 arquivos)
+== gera_variante.sh mp3_noid3_long - 2026-10-21 19:34:24
+anexa: be951b77215f42528f4d348011c57e26f2fdd65ea86f7fca35ecef8c41eef877  tools/custom/anexa.c
+JPEG01_mp3_noid3_long         3127518 bytes  4a0b21c8a7a8a229eb300b030384b11dc839e0e9221f13e42cc08ab52cde2cba
+JPEG02_mp3_noid3_long         2631364 bytes  58cf56a09ec0e8c304854a820769bba5de4775135eaf10171006917edb3bd7e5
+JPEG03_mp3_noid3_long         2550798 bytes  adb50fa174e3703b5bfb103a1774626665de6124a7aff2b3f605cbff02f4159c
+JPEG04_mp3_noid3_long          601544 bytes  8b97c6d192d41e06a15d992c3103e1f5469a2faa3f716d0df52cd994ad5aac29
+JPEG05_mp3_noid3_long         7511216 bytes  76ba1f2caad4853179722c664b07c36b07a9da84b48523b01e97904a55c87569
+PDF01_mp3_noid3_long           496984 bytes  b6834087d20176490ca33503e4abd3a5cae46c7bfe06aaf136256472ef146338
+PDF02_mp3_noid3_long           498999 bytes  98c95522cc7403028186ae31c90d655310c72514c635f3243463c91361d50647
+PDF03_mp3_noid3_long           497638 bytes  ea70b2565a2d21d4e52e74a36cfd33b85eccb83671d52ddf2a2c33c6fcf617b7
+PDF04_mp3_noid3_long           497773 bytes  194c72fc57f5b91cf751541668d3ef94d65d8272d00b64244b2cc5c8c3e86d83
+PDF05_mp3_noid3_long           619268 bytes  2305b25adccd0537585b50623b6b70f0b31b9ac1bd8505001ac19eef1a370ed9
+PNG01_mp3_noid3_long           863198 bytes  d86d173bf16cb25c83ab65e6ccab4b261e5f8721e1a61d7e15b1f6ca5ff56604
+PNG02_mp3_noid3_long           886496 bytes  d2c79c177f19d632d2169e21c6f40e6902b97497eab9ed002fa5ae588e2eb6ca
+PNG03_mp3_noid3_long           856531 bytes  02386ec9eb44f7a14b514c458b0f46a163d43db5ade4e97e3336dd7cdeff1af0
+PNG04_mp3_noid3_long          1062839 bytes  43006bf93842b754e0ecd89505a1ef7aeb78c6f15e3ecd337d574554d04c6dac
+PNG05_mp3_noid3_long           497423 bytes  05452da387104cf020b9a175df0e702e5d62912cb9f945ba4a72e653aa33c8ec
+== concluido: mp3_noid3_long (15 arquivos)
+== gera_intercalado.sh - 2026-10-21 19:35:23
+be951b77215f42528f4d348011c57e26f2fdd65ea86f7fca35ecef8c41eef877  tools/custom/anexa.c
+baabffa7aeceef71bc7e69dd5043a20e9f3f268e1cdf362c586088de48dce19e  tools/custom/insere_revisao.py
+c305ef273c882195fc0f8a8bba626a92e1c0add1262e8e1c2cbb38d36a11ba33  tools/custom/insere_mpf.py
+JPEG01_mp3_intercalado_short        2727575 bytes  anexo 2239070..2320196  c46e489b2852dd4dbdf349ff60c209a6ae58367903fafb3141dc22e5cbb88226
+PDF01_mp3_intercalado_short           97687 bytes  anexo 15914..97040  aeaf951f8f27d869d8fa25a40edd47678805b33f3eed7841725b1fdeff43c346
+PDF02_mp3_intercalado_short           99816 bytes  anexo 17929..99055  6ef4897cfc65e5864c1e7f6f02d2dd8c9abe8be30a0589077c60b3b0ee9486e9
+PDF03_mp3_intercalado_short           98341 bytes  anexo 16568..97694  c65b371bd4b6b21f70d5936727b6316adb1bf40045c5d332fef224502be92cce
+PDF04_mp3_intercalado_short           98470 bytes  anexo 16703..97829  149bb8214d5b175a7f6eba1725cdc7387a5c8323c8eb346d44e06e4252de7b3e
+PDF05_mp3_intercalado_short          219973 bytes  anexo 138198..219324  a22affca80b45d2cc8e793b7742cd6a516f356be99f32b0a4f07d446cb087acd
+JPEG01_mp3_intercalado_long         3127562 bytes  anexo 2239070..2720183  39b3ad0bcefea2d763014101ee9d11e1ef234519a638c53a480cefdc4b8e4bb1
+PDF01_mp3_intercalado_long           497675 bytes  anexo 15914..497027  94265694038c89385031ab26d03c5d3de2426ce9d9ef5fd905fc825f7769c06d
+PDF02_mp3_intercalado_long           499804 bytes  anexo 17929..499042  76df54d75573028a4523eb5e5a0c18df079a203ff9fc903340036fa8f0ab9c32
+PDF03_mp3_intercalado_long           498329 bytes  anexo 16568..497681  4c0506aef0f88907b6a70c9016caf99f65554401199f463384b8c5a7ca0e1c41
+PDF04_mp3_intercalado_long           498458 bytes  anexo 16703..497816  3762927872fda2c475b57a2bdaf57c3c8300f558b525c3bd65041bb820f7594f
+PDF05_mp3_intercalado_long           619960 bytes  anexo 138198..619311  5f7a342cd99ec1eda971b1e3f91c17f9ec54d09f0c8718828269ac0535459d80
+JPEG01_non_mp3_intercalado          2727575 bytes  anexo 2239070..2320196  9f33a710443d127330f74e7841554c113961bbbc2e3a6523835b9c609ad5ac4d
+PDF01_non_mp3_intercalado             97687 bytes  anexo 15914..97040  583f1bc6a234d4da8544d2fc80e7f1d25cc23a0e75d878603c387c890b41b025
+PDF02_non_mp3_intercalado             99816 bytes  anexo 17929..99055  4144ad33b7447c645b758c2692392293e77bbc4733e3c9096f2956b454f58834
+PDF03_non_mp3_intercalado             98341 bytes  anexo 16568..97694  e983ad7298d373c16436c9cebcd592fe5090fa119d26f7d4b6bfa24effb8e36e
+PDF04_non_mp3_intercalado             98470 bytes  anexo 16703..97829  f2e3c05060840be895a71a6436dc39a9bb6df035fd199f6ab98f1732f35f69c4
+PDF05_non_mp3_intercalado            219973 bytes  anexo 138198..219324  90a5d828af4e81bc435c8cbe52f4b32dfa9c7a4694d49b44a53d112c162be3bf
+== concluido: 18 arquivos

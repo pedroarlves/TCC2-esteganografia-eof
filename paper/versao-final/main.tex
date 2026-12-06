@@ -1,0 +1,385 @@
+\documentclass[12pt]{article}
+
+\usepackage{sbc-template}
+\usepackage{graphicx,url}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\sloppy
+
+\title{Estudo de Aspectos da Esteganografia como Técnica Anti-Forense para Ocultação de Áudio em Arquivos de Imagem e Documentos}
+
+\author{Pedro Rodrigues Alves\inst{1}, João Benedito dos Santos Junior\inst{1}}
+
+\address{
+Instituto de Ciências Exatas e Informática\\
+Pontifícia Universidade Católica de Minas Gerais (PUC Minas)\\
+Caixa Postal 1.686 -- 30.535-901 -- Belo Horizonte -- MG -- Brazil
+\email{pdrrodriguesalves@gmail.com, joao@pucpcaldas.br}
+}
+
+\begin{document}
+
+\renewcommand{\refname}{Referências}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\figurename}{Figura}
+
+\maketitle
+
+\begin{abstract}
+Appending data after the logical end of a file hides content in images and documents that still open normally. This work builds and evaluates a forensic procedure to detect, identify and recover MP3 audio appended to JPEG, PNG and PDF files. On a controlled corpus of 60 variants, derived from 15 carriers, and 60 local e-mail messages, a structural analyzer, which interprets each format before searching for audio, was compared with signature-based tools. The analyzer produced no false positives and recovered all 30 MP3 files with identical hashes, whereas the search for the first end marker failed on legitimate structures. Interpreting the file structure proved necessary to distinguish appended data from legitimate structures.
+\end{abstract}
+
+\begin{resumo}
+A anexação de dados após o fim lógico de um arquivo oculta conteúdo em imagens e documentos que continuam sendo abertos normalmente. Este trabalho constrói e avalia um procedimento pericial para detectar, identificar e recuperar áudios MP3 anexados a arquivos JPEG, PNG e PDF. Em um corpus controlado de 60 variantes, derivadas de 15 portadores, e 60 mensagens de e-mail locais, um analisador estrutural, que interpreta cada formato antes de procurar o áudio, foi comparado a ferramentas de assinatura. O analisador não gerou falsos positivos e recuperou os 30 MP3 com hash idêntico, enquanto a busca pelo primeiro marcador de fim falhou em estruturas legítimas. Conclui-se que interpretar a estrutura do formato é necessário para distinguir dados anexados de estruturas legítimas.
+\end{resumo}
+
+% =====================================================================
+\section{Introdução}
+% =====================================================================
+
+A Computação Forense Digital ocupa-se da identificação, coleta, preservação e análise de evidências digitais. Paralelamente à evolução de suas técnicas, desenvolveram-se mecanismos voltados a dificultar ou inviabilizar a obtenção de evidências confiáveis, denominados técnicas anti-forenses \cite{garfinkel:2007a,conlan:2016}. No Trabalho de Conclusão de Curso I (TCC-I), essas técnicas foram estudadas de forma ampla, com ênfase em seus impactos sobre a cadeia de custódia digital \cite{tcci:pedro}. Entre os mecanismos analisados, a ocultação de dados por esteganografia destacou-se pela capacidade de esconder informações em arquivos de aparência legítima \cite{karampidis:2018}.
+
+O presente TCC-II realiza um recorte específico desse tema: a anexação de um arquivo de áudio MP3 após o fim lógico de imagens JPEG e PNG e de documentos PDF. Nesse mecanismo, aqui denominado operacionalmente \emph{esteganografia EOF}, o portador continua sendo aberto normalmente pelos aplicativos usuais, enquanto os bytes acrescentados permanecem armazenados no arquivo. Diferentemente da esteganografia em pixels ou em coeficientes de compressão, nenhum dado da imagem ou do documento é modificado; o conteúdo oculto está fora da estrutura que o leitor interpreta.
+
+A motivação investigativa é a hipótese de circulação de arquivos mascarados em comunicações que exigem exame pericial, por exemplo anexos de e-mail. Esse contexto é uma hipótese de aplicação e não um fato demonstrado: o estudo não presume a ocorrência nem a frequência desse método em casos reais, e a simples presença de bytes após o término de um arquivo não identifica autoria, intenção ou nexo criminoso. A relevância do trabalho está em determinar o que cada exame efetivamente sustenta, sem equiparar a abertura normal de um arquivo à ausência de conteúdo adicional.
+
+O problema de pesquisa é formulado da seguinte forma: \emph{em arquivos JPEG, PNG e PDF com áudio MP3 sintético anexado após o fim lógico do portador, quais procedimentos permitem detectar os dados excedentes, identificar e recuperar o áudio com integridade e documentar as limitações e os falsos positivos do exame forense?} A hipótese é que um procedimento que interprete a estrutura do formato antes de procurar assinaturas de áudio detecte os dados anexados com maior precisão do que a inspeção visual do portador ou a simples busca por padrões binários.
+
+O objetivo geral é construir e avaliar um procedimento pericial para localizar, identificar e validar áudios MP3 anexados a arquivos JPEG, PNG e PDF, com controles negativos, preservação da integridade das amostras e simulação de anexos de e-mail. Os objetivos específicos são:
+(i) definir critérios de fim lógico para JPEG, PNG e PDF, inclusive suas variações legítimas;
+(ii) produzir portadores próprios, áudios MP3 sintéticos e controles com dados não MP3, com manifesto e hashes de referência;
+(iii) implementar um analisador estrutural e compará-lo a ferramentas baseadas em assinaturas;
+(iv) validar a recuperação do áudio por comparação criptográfica;
+(v) avaliar falsos positivos, falsos negativos, compatibilidade com leitores, comportamento de anexos MIME e tempo de análise.
+
+Para isso, foram construídos um corpus experimental com 60 variantes e as ferramentas para gerá-lo; um gerador de referência, que anexa áudio a imagens, foi reproduzido e adaptado; foi implementado o analisador estrutural; foram executados quatro experimentos, que avaliam o gerador de referência, a comparação entre métodos, o transporte em anexos de e-mail e o comportamento de leitores e ferramentas de triagem; e foi realizado um teste adicional com documentos PDF que recebem uma atualização incremental após o anexo. Os resultados indicam que a interpretação estrutural elimina os falsos positivos observados nos métodos genéricos e permitiu recuperar integralmente o áudio: o analisador não acusou dados em nenhum dos 15 arquivos limpos e recuperou os 30 MP3 anexados com \mbox{SHA-256} idêntico ao de referência.
+
+O restante do texto está organizado da seguinte forma: a Seção~\ref{sec:referencial} apresenta a revisão de literatura e os trabalhos correlatos; a Seção~\ref{sec:metodologia} descreve a metodologia; a Seção~\ref{sec:implementacao} detalha as implementações e os testes; a Seção~\ref{sec:resultados} apresenta e discute os resultados; e a Seção~\ref{sec:conclusao} reúne as conclusões e os trabalhos futuros.
+
+% =====================================================================
+\section{Revisão de Literatura e Trabalhos Correlatos}\label{sec:referencial}
+% =====================================================================
+
+\subsection{Técnicas anti-forenses e ocultação de dados}
+
+\cite{garfinkel:2007a} discute técnicas anti-forenses, sua detecção e as contramedidas possíveis, destacando seus impactos sobre a confiabilidade das investigações digitais. \cite{conlan:2016} propõem uma taxonomia ampliada e granular dessas técnicas, que inclui, entre outras categorias, a ocultação de dados, a eliminação de artefatos e a ofuscação de rastros, mecanismos que dificultam a identificação de artefatos relevantes e comprometem a cadeia de custódia. \cite{gul:2017} revisam técnicas anti-forenses específicas e as respectivas propostas de mitigação. A anexação de dados após o fim lógico de um arquivo enquadra-se na ocultação de dados. Seu significado anti-forense, entretanto, depende do contexto: o mesmo achado pode decorrer de processamento inadequado, de preenchimento ou de estruturas legítimas do próprio formato, como será mostrado nos resultados.
+
+\subsection{Esteganografia e esteganálise}
+
+A esteganografia consiste em ocultar informações dentro de arquivos aparentemente legítimos. \cite{karampidis:2018} revisam técnicas de esteganálise aplicadas à perícia digital, em grande parte voltadas à detecção de alterações estatísticas no conteúdo de imagens. A esteganografia EOF difere desse cenário: os pixels e o conteúdo do documento não são alterados, e os dados ocultos ficam fora da estrutura interpretada pelo leitor. Embora não modifique o conteúdo do portador, como fazem as técnicas de substituição do bit menos significativo (LSB), o mecanismo enquadra-se como esteganografia pelo princípio da ocultação por obscuridade estrutural, já que os interpretadores padrão ignoram o excedente e o portador mantém a aparência legítima; ferramentas de esteganografia que injetam os dados após o fim do arquivo (\emph{EOF injection}) são analisadas, por exemplo, por \cite{sloan:2015}. Por isso, métodos estatísticos aplicados aos pixels não são, em princípio, adequados para esse caso, que exige a interpretação da estrutura binária do arquivo.
+
+\subsection{Fim lógico em JPEG, PNG e PDF}
+
+O \emph{fim lógico} é a posição em que termina a estrutura reconhecida pelo formato, que pode ser diferente do fim físico do arquivo. Os três formatos estudados definem esse ponto de maneiras distintas.
+
+\textbf{JPEG.} O arquivo é uma sequência de segmentos iniciada pelo marcador SOI (\texttt{FF~D8}) e encerrada pelo marcador EOI (\texttt{FF~D9}) \cite{itut:1992}; o formato de intercâmbio JFIF organiza esses segmentos \cite{itut:2011}. Dentro dos dados codificados, a ocorrência de \texttt{FF} é seguida de \texttt{00} (\emph{byte stuffing}) ou de um marcador de reinício (\texttt{FF~D0} a \texttt{FF~D7}), o que impede um falso EOI. Entretanto, metadados EXIF podem conter uma miniatura JPEG completa, com seu próprio par SOI/EOI, e câmeras de celular podem gravar no formato MPF (\emph{Multi-Picture Format}), que acrescenta imagens secundárias após o EOI da imagem principal e as localiza por um índice de deslocamentos \cite{cipa:2009,exiftool}. Assim, a primeira ocorrência de \texttt{FF~D9} não indica necessariamente o fim do arquivo legítimo.
+
+\textbf{PNG.} O arquivo é formado por uma assinatura de oito bytes seguida de \emph{chunks}, cada um com comprimento, tipo, dados e código CRC; o \emph{chunk} \texttt{IEND} encerra o fluxo \cite{w3c:2025}. Como cada \emph{chunk} declara seu comprimento, é possível percorrer a estrutura sem procurar a sequência textual \texttt{IEND}, que pode aparecer, por exemplo, dentro de um \emph{chunk} de texto.
+
+\textbf{PDF.} O documento termina com a palavra-chave \texttt{startxref}, o deslocamento da tabela de referências cruzadas (\emph{xref}) e o marcador \texttt{\%\%EOF}. Atualizações incrementais acrescentam novas revisões ao final do arquivo, cada uma com seu próprio \texttt{\%\%EOF}, e arquivos linearizados posicionam a referência cruzada no início \cite{adobe:2006,iso32000:2020}. Desse modo, a sequência \texttt{\%\%EOF}, isoladamente, não determina o término válido do documento.
+
+\subsection{Integridade, cadeia de custódia e artefatos digitais}
+
+A preservação da evidência exige registrar as operações realizadas e verificar a integridade dos arquivos por funções \emph{hash}, permitindo comparar cópias e conteúdos recuperados \cite{nist:2022}. As normas ABNT NBR ISO/IEC 27037 e ISO/IEC 27042 estabelecem diretrizes, respectivamente, para a identificação, coleta, aquisição e preservação da evidência digital e para sua análise e interpretação \cite{abnt:27037,iso:27042}. No Brasil, a cadeia de custódia é disciplinada pelos arts.~\mbox{158-A} a \mbox{158-F} do Código de Processo Penal \cite{brasil:cpp}. \cite{harichandran:2016} propõem uma definição formal de artefatos forenses digitais para padronizar sua descrição entre investigadores e ferramentas; \cite{li:2019} propõem um arcabouço baseado em \emph{blockchain} para preservar a autenticidade e a rastreabilidade das evidências em ambientes de Internet das Coisas; e \cite{reedy:2023}, ao revisar a evidência digital no período de 2019 a 2022, observa que cada vez mais evidências digitais estão armazenadas em sistemas embarcados, o que exige a adaptação dos métodos forenses. Neste trabalho, esses princípios orientam o registro de cada amostra com \mbox{SHA-256}, a separação entre originais e cópias de trabalho e a descrição de cada região suspeita por formato, deslocamento e tamanho.
+
+\subsection{Ferramentas de triagem e trabalhos correlatos}
+
+Na prática pericial, a triagem desse tipo de ocultação costuma recorrer a ferramentas genéricas. O \emph{binwalk} procura assinaturas conhecidas em qualquer posição do arquivo \cite{binwalk}; o ExifTool e o pngcheck validam a estrutura de imagens \cite{exiftool,pngcheck}; o qpdf verifica a sintaxe de documentos PDF \cite{qpdf}; e o ffprobe inspeciona fluxos de mídia \cite{ffmpeg}. Essas ferramentas, contudo, não foram concebidas especificamente para delimitar e validar um áudio anexado, e os resultados de buscas por assinatura estão sujeitos a falsos positivos. No contexto da recuperação de arquivos, \cite{garfinkel:2007b} propõe o \emph{carving} com validação rápida de objetos, em que cada candidato encontrado por assinatura só é aceito se puder ser interpretado de acordo com a estrutura de seu formato. O presente trabalho aplica o mesmo princípio ao áudio anexado: um trecho só é considerado MP3 se seus quadros forem consistentes com a especificação do formato.
+
+Na literatura recente, \cite{dunsin:2024} e \cite{nayerifard:2023} revisam o uso de Inteligência Artificial e aprendizado de máquina na forense digital, destacando seu potencial para automatizar a análise e apontando limitações e lacunas de pesquisa. O presente trabalho segue um caminho complementar: em vez de um classificador estatístico, propõe um procedimento determinístico, baseado nas especificações dos formatos, cujas decisões podem ser explicadas byte a byte, propriedade relevante para a apresentação de resultados periciais. Seu diferencial em relação às ferramentas genéricas é separar três decisões que elas costumam confundir: a existência de dados fora da estrutura, a identificação desses dados como MP3 e a recuperação íntegra do áudio.
+
+% =====================================================================
+\section{Metodologia}\label{sec:metodologia}
+% =====================================================================
+
+\subsection{Natureza da pesquisa e desenho experimental}
+
+A pesquisa é aplicada e experimental. Cada arquivo do corpus constitui uma unidade de análise, e as variáveis independentes são o formato do portador, a estrutura do portador e o tipo de dado anexado. As variáveis dependentes são a detecção de dados fora da estrutura, a identificação do MP3, a integridade da recuperação, a abertura em leitores e o tempo de análise. O desenho segue princípios de experimentação controlada \cite{wohlin:2012}: a verdade de referência de cada amostra é registrada em um manifesto antes da análise, os métodos são aplicados de forma automatizada e somente depois as decisões são confrontadas com o manifesto.
+
+\subsection{Ambiente e ferramentas}
+
+Os experimentos foram executados em Kali Linux Rolling \cite{kali}. A Tabela~\ref{tab:ferramentas} relaciona as ferramentas e suas funções. Os geradores e o analisador foram escritos em C, compilado com GCC \cite{gcc}, e em Python \cite{python}, utilizando apenas a biblioteca padrão.
+
+\begin{table}[!htbp]
+\centering
+\caption{Ferramentas utilizadas e suas funções no trabalho}
+\label{tab:ferramentas}
+\small
+\begin{tabular}{L{4.4cm}L{9.4cm}}
+\toprule
+\textbf{Ferramenta (versão)} & \textbf{Função} \\
+\midrule
+FFmpeg / ffprobe (9.0.2) & Geração e validação dos áudios MP3 sintéticos \cite{ffmpeg} \\\midrule
+jpegtran, cjpeg, djpeg (3.1.3) & Variações de JPEG sem recompressão; leitor de JPEG \cite{libjpegturbo} \\\midrule
+ImageMagick (7.1.2) & Geração de PNG; comparação de pixels; leitor \cite{imagemagick} \\\midrule
+pdf\TeX{} (1.40.29), pypdf (6.19), qpdf (12.4.2) & Geração de PDF, atualização incremental, linearização e verificação de sintaxe \cite{texlive,pypdf,qpdf} \\\midrule
+ExifTool (13.55), jpeginfo (1.7.1), pngcheck (4.0.1) & Metadados, MPF e validação estrutural de imagens \cite{exiftool,jpeginfo,pngcheck} \\\midrule
+binwalk (2.4.3), file (5.47) & Métodos genéricos baseados em assinaturas \cite{binwalk,file} \\\midrule
+Ghostscript (10.08), pdftoppm (26.07), MuPDF (1.28.2) & Leitores de PDF \cite{ghostscript,poppler,mupdf} \\\midrule
+Ristretto (0.14.0), Atril (1.28.4), Firefox (153.4.0) & Visualizadores gráficos de imagens e PDF \cite{ristretto,atril,firefox} \\\midrule
+mpg123 (1.33.7) & Reprodução controlada dos áudios recuperados \cite{mpg123} \\\midrule
+Python \texttt{email} (3.14), coreutils (9.10) & Mensagens EML locais; \mbox{SHA-256}, base64 e cortes de bytes \cite{python:email,coreutils} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Corpus experimental}
+
+O corpus foi construído exclusivamente com arquivos produzidos para a pesquisa, sem dados reais ou provenientes de investigações. Os portadores foram escolhidos para variar justamente as características estruturais que podem confundir a localização do fim lógico (Tabela~\ref{tab:portadores}).
+
+\begin{table}[!htbp]
+\centering
+\caption{Portadores do corpus e característica estrutural testada}
+\label{tab:portadores}
+\small
+\begin{tabular}{lL{11.6cm}}
+\toprule
+\textbf{ID} & \textbf{Origem e característica} \\
+\midrule
+JPEG01 & Foto de celular com EXIF, miniatura embutida e MPF: 407.378 bytes legítimos após o EOI principal \\
+JPEG02 & JPEG01 sem metadados (\texttt{jpegtran -copy none}); pixels idênticos ao JPEG01 \\
+JPEG03 & JPEG01 progressivo, com 10 varreduras; pixels idênticos ao JPEG01 \\
+JPEG04 & Captura de tela codificada pelo cjpeg (qualidade 90) \\
+JPEG05 & Foto de 8192$\times$6144 com EXIF e miniatura, sem MPF \\
+\midrule
+PNG01 & Captura de tela RGB sem alteração \\
+PNG02 & PNG01 com canal alfa (RGBA) \\
+PNG03 & PNG01 com \emph{chunk} \texttt{tEXt} contendo a palavra ``IEND'' \\
+PNG04 & PNG01 entrelaçado (Adam7) \\
+PNG05 & PNG01 reduzido e indexado (paleta) \\
+\midrule
+PDF01 & Documento de texto gerado pelo pdf\TeX{}, uma revisão \\
+PDF02 & Página de imagem gerada pelo ImageMagick (outro produtor) \\
+PDF03 & PDF01 com atualização incremental: dois \texttt{\%\%EOF} legítimos \\
+PDF04 & PDF01 linearizado pelo qpdf \\
+PDF05 & Documento com JPEG completo embutido \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os dados anexados (\emph{payloads}) foram dois MP3 sintéticos gerados pelo FFmpeg, com tom de 440~Hz, 128~kbps e duração de 5~s (81.127 bytes) e 30~s (481.114 bytes), e um controle não MP3 com 81.127 bytes aleatórios, do mesmo tamanho do MP3 curto. Cada portador gerou quatro variantes: limpa (\texttt{clean}), com MP3 curto, com MP3 longo e com o controle não MP3, totalizando 60 variantes em três grupos de 20 por formato. Cada variante foi ainda anexada a uma mensagem EML local, totalizando 60 mensagens.
+
+\subsection{Integridade e verdade de referência}
+
+Todos os arquivos foram registrados em dois manifestos: \texttt{hashes.csv}, com o \mbox{SHA-256} dos 138 arquivos utilizados (15 portadores, 3 \emph{payloads}, 60 variantes e 60 mensagens EML), e \texttt{corpus.csv}, com formato, variante, tamanho, fim lógico, deslocamento do anexo e condição esperada de cada amostra. Os originais e as variantes foram mantidos somente para leitura, e toda manipulação foi feita em cópias. Cada geração verificou que o início do arquivo resultante era idêntico ao portador e que o trecho anexado era idêntico ao \emph{payload}, por \mbox{SHA-256}. Um diário de laboratório registrou comandos, versões de software e ocorrências.
+
+\subsection{Métodos comparados e métricas}
+
+Cinco métodos foram comparados: (a) \texttt{file}, incluído como linha de base, que identifica o tipo pelo início do arquivo; (b) \texttt{entropia.py}, um \emph{script} de triagem em Python que procura assinaturas em qualquer posição e calcula a entropia do arquivo; (c) \texttt{binwalk}, cuja recuperação foi definida, neste experimento, como o trecho entre a primeira assinatura de MP3 encontrada e o fim do arquivo; (d) um método ingênuo, que considera excedente tudo o que vem após a \emph{primeira} ocorrência de \texttt{FF~D9}, \texttt{IEND} ou \texttt{\%\%EOF}; e (e) o analisador estrutural proposto.
+
+As decisões foram avaliadas em três níveis: \emph{detecção} de dado fora da estrutura (positivo: amostras com MP3 ou com controle não MP3); \emph{identificação} de MP3 (positivo: amostras com MP3); e \emph{recuperação íntegra}, definida como a igualdade entre o \mbox{SHA-256} do trecho recuperado e o do MP3 de referência. Para cada nível foram calculados verdadeiros e falsos positivos e negativos (VP, FP, FN, VN), precisão, revocação e taxa de falsos positivos e, por formato, sensibilidade e especificidade. Além da comparação por \emph{hash}, cada áudio recuperado foi lido pelo ffprobe \cite{ffmpeg}, para confirmar que o trecho constitui um fluxo MP3 válido com duração compatível com a do áudio de referência, e reproduzido de forma controlada, para comparação auditiva com a referência.
+
+% =====================================================================
+\section{Implementações e Testes}\label{sec:implementacao}
+% =====================================================================
+
+Os geradores, o analisador, o corpus, os manifestos e os registros dos experimentos estão disponíveis no repositório do trabalho \cite{alves:repo}.
+
+\subsection{Reprodução do gerador de referência}
+
+O primeiro passo foi reproduzir um gerador de referência em C, que anexa um arquivo de áudio ao final de uma imagem (experimento EXP001). A reprodução, realizada com um portador JPEG e o MP3 curto, confirmou o funcionamento do método: o áudio foi gravado imediatamente após o marcador EOI, o arquivo resultante continuou sendo aberto normalmente como imagem e o trecho extraído a partir do fim original do portador manteve-se reproduzível, com a mesma duração do áudio de referência. Ferramentas como \texttt{file}, \texttt{jpeginfo} e ExifTool não acusaram o anexo; o \texttt{entropia.py} o apontou pela assinatura \texttt{ID3}. A reprodução também orientou as adaptações necessárias para a geração automatizada do corpus, descritas a seguir.
+
+\subsection{Adaptação do gerador e geração do corpus}
+
+Para gerar o corpus de forma automatizada e com integridade verificável, o gerador foi adaptado, mantendo o método original, isto é, a anexação no fim físico do portador. A versão adaptada recebe os nomes de arquivo por argumento, grava o resultado em um novo arquivo sem alterar o portador, recusa-se a sobrescrever arquivos existentes e copia os dados em blocos, controlando a leitura pelo valor de retorno de \texttt{fread}, o que garante que o trecho anexado seja idêntico, byte a byte, ao \emph{payload}. Scripts em \emph{shell} geraram as variantes, verificaram cada uma por \mbox{SHA-256}, atualizaram os manifestos e produziram uma ficha por amostra. A geração foi executada duas vezes, com \mbox{SHA-256} idênticos, o que confirma sua reprodutibilidade. Para o teste adicional, uma nova revisão incremental, que altera apenas o título do documento, foi acrescentada após o anexo com a biblioteca pypdf \cite{pypdf}.
+
+\subsection{Analisador estrutural}
+
+O analisador, escrito em Python, segue o fluxo da Figura~\ref{fig:fluxo}. Para cada formato, o fim lógico é obtido pela interpretação da estrutura, e não pela busca textual de um marcador:
+\begin{itemize}
+\item \textbf{JPEG}: percorre os segmentos a partir do SOI, usando o comprimento declarado de cada um e tratando o \emph{byte stuffing} nos dados codificados até o EOI; se houver segmento MPF, lê o índice de imagens e percorre também as imagens secundárias;
+\item \textbf{PNG}: percorre os \emph{chunks} pelo comprimento declarado, verifica o CRC de cada um e encerra no \texttt{IEND};
+\item \textbf{PDF}: considera o último \texttt{\%\%EOF} precedido de um \texttt{startxref} que aponte para uma tabela ou fluxo de referências cruzadas válido.
+\end{itemize}
+
+A validação do MP3 aceita uma etiqueta ID3v2 opcional, cujo tamanho é lido do cabeçalho \cite{id3:2000}, e exige ao menos três quadros MPEG Layer III consecutivos, cujos cabeçalhos (sincronia, versão, camada, taxa de bits e taxa de amostragem) determinam o tamanho exato de cada quadro \cite{iso11172:1993}. O critério segue a ideia de validação de objetos de \cite{garfinkel:2007b}. Essa exigência evita que uma sequência isolada semelhante a um cabeçalho seja aceita como áudio; o controle não MP3 continha 30 dessas sequências.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.35cm and 0.5cm,
+  box/.style={draw, rounded corners, align=center, font=\footnotesize, minimum height=0.9cm, text width=2.4cm},
+  seta/.style={-{Stealth}, thick}]
+\node[box] (a) {Arquivo\\(cópia de trabalho)};
+\node[box, right=of a] (b) {Identificação do formato};
+\node[box, right=of b] (c) {Fim lógico pela estrutura};
+\node[box, right=of c] (d) {Regiões fora da estrutura};
+\node[box, below=of d] (e) {Validação do MP3 (ID3 + quadros)};
+\node[box, left=of e] (f) {Delimitação e extração};
+\node[box, left=of f] (g) {\mbox{SHA-256} e comparação};
+\node[box, left=of g] (h) {Registro da região e do resultado};
+\draw[seta] (a) -- (b); \draw[seta] (b) -- (c); \draw[seta] (c) -- (d);
+\draw[seta] (d) -- (e); \draw[seta] (e) -- (f); \draw[seta] (f) -- (g); \draw[seta] (g) -- (h);
+\end{tikzpicture}
+\caption{Fluxo do analisador estrutural}
+\label{fig:fluxo}
+\end{figure}
+
+\paragraph{}
+O analisador examina o trecho após o fim lógico e, quando encontra um MP3, delimita seu término percorrendo os quadros, em vez de considerar tudo até o fim do arquivo. Nos 15 portadores originais, indicou zero bytes após o fim lógico, com os valores de fim lógico coincidentes com os registrados no manifesto. Para o teste adicional, o analisador também interpreta a cadeia de revisões do PDF: lê a referência cruzada de cada revisão, inclusive em fluxos comprimidos, para localizar o primeiro objeto da revisão seguinte, e considera fora da estrutura os bytes entre o \texttt{\%\%EOF} de uma revisão e o início da próxima \cite{adobe:2006,iso32000:2020}. Nas 60 variantes da matriz principal, essa interpretação não alterou nenhum resultado.
+
+\subsection{Experimentos realizados}
+
+A Tabela~\ref{tab:experimentos} resume os experimentos. As avaliações foram automatizadas por um script que aplica os cinco métodos, compara as decisões com o manifesto e produz tabelas de métricas, o que permite reexecutar qualquer experimento.
+
+\begin{table}[H]
+\centering
+\caption{Experimentos realizados}
+\label{tab:experimentos}
+\small
+\begin{tabular}{lL{10.6cm}r}
+\toprule
+\textbf{Exp.} & \textbf{Pergunta} & \textbf{Amostras} \\
+\midrule
+EXP001 & O gerador de referência é reproduzível? & 1 \\
+EXP002 & Métodos genéricos versus estrutural, com anexo no fim do arquivo & 60 \\
+EXP003 & Preservação dos bytes em anexos de e-mail (MIME) & 60 \\
+EXP004 & Abertura em leitores, alertas de triagem e tempo de análise & 60 \\
+EXP005 & Teste adicional: anexo seguido de nova revisão incremental do PDF & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Resultados e Análises}\label{sec:resultados}
+% =====================================================================
+
+\subsection{EXP002: anexo no fim do arquivo}
+
+A Tabela~\ref{tab:exp002} apresenta os resultados com as 60 variantes principais (15 limpas, 30 com MP3 e 15 com controle não MP3).
+
+\begin{table}[H]
+\centering
+\caption{EXP002: detecção, identificação e recuperação (n = 60; --: não se aplica ao método)}
+\label{tab:exp002}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Método} & \textbf{FP de detecção} & \textbf{Precisão da} & \textbf{MP3 identificados} & \textbf{Recuperação} \\
+ & \textbf{(de 15 limpos)} & \textbf{detecção} & \textbf{(de 30)} & \textbf{íntegra (de 30)} \\
+\midrule
+file & -- & -- & 0 & -- \\
+entropia.py & 15 & 75,0\% & 30 & -- \\
+binwalk & -- & -- & 30 & 30 \\
+Ingênuo & 4 & 91,8\% & 30 & 22 \\
+Estrutural & \textbf{0} & \textbf{100\%} & 30 & \textbf{30} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+O \texttt{entropia.py} acusou dados ocultos em todos os arquivos limpos. JPEG, PNG e PDF já possuem conteúdo comprimido e, portanto, entropia elevada por natureza; o indicador não diferencia um anexo de um arquivo legítimo. O método ingênuo errou exatamente nos quatro portadores construídos para desafiar a busca pelo primeiro marcador: no JPEG01 e no JPEG05, o primeiro \texttt{FF~D9} pertence à miniatura EXIF; no PNG03, a primeira ocorrência de \texttt{IEND} está no \emph{chunk} de texto, no deslocamento 141; e, no PDF03, o primeiro \texttt{\%\%EOF} encerra apenas a revisão original. Nesses mesmos portadores, a recuperação ingênua incluiu bytes legítimos no ``áudio'', o que explica os 8 casos sem integridade. O analisador estrutural não produziu falsos positivos e recuperou os 30 MP3 com \mbox{SHA-256} idêntico ao da referência; no JPEG01, reconheceu a imagem MPF como parte legítima do arquivo. Lidos pelo ffprobe, os 30 áudios recuperados apresentaram fluxo MP3 válido, com duração de 5~s ou 30~s, igual à dos respectivos áudios de referência; reproduzidos com o mpg123 \cite{mpg123}, todos soaram idênticos à referência, sem cortes ou ruídos.
+
+A Tabela~\ref{tab:formato} detalha a detecção e a recuperação por formato. A sensibilidade foi de 100\% em todos os casos; a diferença entre os métodos está na especificidade, isto é, na capacidade de reconhecer como limpos os arquivos sem anexo. O método ingênuo teve sua menor especificidade no JPEG, formato em que dois portadores possuem miniaturas EXIF, e o \texttt{entropia.py} não reconheceu nenhum arquivo limpo em nenhum formato.
+
+\begin{table}[!htbp]
+\centering
+\caption{EXP002: matriz de confusão da detecção e recuperação íntegra, por formato (em cada formato: 10 variantes com MP3, 5 com controle não MP3 e 5 limpas)}
+\label{tab:formato}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Formato} & \textbf{Método} & \textbf{VP} & \textbf{FP} & \textbf{FN} & \textbf{VN} & \textbf{Sensib.} & \textbf{Especif.} & \textbf{Recup. íntegra} \\
+\midrule
+\multirow{3}{*}{JPEG} & entropia.py & 15 & 5 & 0 & 0 & 100\% & 0\% & -- \\
+ & Ingênuo & 15 & 2 & 0 & 3 & 100\% & 60\% & 6 de 10 \\
+ & Estrutural & 15 & 0 & 0 & 5 & 100\% & \textbf{100\%} & \textbf{10 de 10} \\
+\midrule
+\multirow{3}{*}{PNG} & entropia.py & 15 & 5 & 0 & 0 & 100\% & 0\% & -- \\
+ & Ingênuo & 15 & 1 & 0 & 4 & 100\% & 80\% & 8 de 10 \\
+ & Estrutural & 15 & 0 & 0 & 5 & 100\% & \textbf{100\%} & \textbf{10 de 10} \\
+\midrule
+\multirow{3}{*}{PDF} & entropia.py & 15 & 5 & 0 & 0 & 100\% & 0\% & -- \\
+ & Ingênuo & 15 & 1 & 0 & 4 & 100\% & 80\% & 8 de 10 \\
+ & Estrutural & 15 & 0 & 0 & 5 & 100\% & \textbf{100\%} & \textbf{10 de 10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Na identificação do MP3, todos os métodos, exceto o \texttt{file}, acertaram os 10 casos de cada formato, sem falsos positivos; o \texttt{binwalk} e o \texttt{entropia.py} alcançaram, portanto, o mesmo resultado do analisador estrutural. Esse empate deve ser interpretado com cautela: neste conjunto, o MP3 sempre começa com a etiqueta \texttt{ID3} e sempre ocupa o fim do arquivo, condições que favorecem a busca por assinatura e a recuperação ``até o fim''. O caso em que o arquivo continua após o anexo é examinado, para documentos PDF, no teste adicional da Seção~\ref{sec:exp005}; o MP3 sem a etiqueta ID3 não fez parte do escopo deste trabalho.
+
+\subsection{EXP003: anexos de e-mail}
+
+Cada uma das 60 variantes do EXP002 foi anexada a uma mensagem EML local, em uma estrutura \texttt{multipart/mixed} com codificação base64 \cite{rfc2045,rfc2046}, sem envio a terceiros. Os anexos foram extraídos por dois métodos independentes, o pacote \texttt{email} do Python \cite{python:email} e uma decodificação com \texttt{awk} e \texttt{base64} \cite{coreutils}. Os 60 anexos extraídos por ambos os métodos tinham \mbox{SHA-256} idêntico ao original, e a análise estrutural do anexo extraído foi igual à do original em todos os casos. O transporte MIME, portanto, preserva o conteúdo anexado após o fim lógico, e o exame pode ser realizado sobre o anexo decodificado, preservando-se a mensagem original como evidência.
+
+A busca da assinatura \texttt{ID3} diretamente na mensagem, sem decodificação, não é confiável: a sequência apareceu em 27 das 30 mensagens com MP3, mas também em 16 das 30 mensagens sem MP3. Em base64, os bytes \texttt{ID3} são representados por \texttt{SUQz}, \texttt{lEMw} ou \texttt{JRDM}, conforme o alinhamento, e as ocorrências textuais encontradas são coincidências do alfabeto de codificação.
+
+\subsection{EXP004: leitores, ferramentas de triagem e tempo}
+
+As 60 variantes foram abertas sem erro por todos os leitores testados: djpeg e ImageMagick (JPEG), ImageMagick (PNG), Ghostscript, pdftoppm e MuPDF (PDF). Abertas também nos visualizadores gráficos Ristretto (imagens), Atril (PDF) e Firefox (os três formatos) \cite{ristretto,atril,firefox}, foram exibidas sem nenhum aviso e com aparência idêntica à da respectiva variante limpa. Para isolar o efeito do anexo, considerou-se apenas o aviso ausente na variante limpa do mesmo portador (Tabela~\ref{tab:exp004}).
+
+A abertura normal do arquivo, portanto, não indica ausência de conteúdo adicional. O comportamento das ferramentas de triagem varia por formato: o PNG é o único em que validadores comuns nomeiam o excedente; no PDF, o anexo aparece como dano estrutural, e não como dado anexado; no JPEG, nenhuma ferramenta comum emitiu alerta. Quanto ao tempo, o analisador estrutural levou, na mediana, 0,9~ms por arquivo JPEG e 0,2~ms por PNG ou PDF (máximo de 3~ms para arquivos de até 7,5~MB), enquanto o \texttt{binwalk} levou entre 0,5 e 1~s. A comparação é indicativa, pois o \texttt{binwalk} examina centenas de assinaturas e é executado como processo externo.
+
+\begin{table}[H]
+\centering
+\caption{EXP004: alertas provocados pelo anexo nas ferramentas de triagem e leitores}
+\label{tab:exp004}
+\small
+\begin{tabular}{L{4.3cm}L{9.4cm}}
+\toprule
+\textbf{Cenário} & \textbf{Comportamento observado} \\
+\midrule
+JPEG com anexo (15) & Nenhum alerta do jpeginfo, do ExifTool ou dos leitores \\\midrule
+PNG com anexo (15) & pngcheck e ExifTool alertam em 15 de 15 e citam dados após o \texttt{IEND} \\\midrule
+PDF com anexo (15) & qpdf (``arquivo danificado''), ExifTool (``xref inválida'') e MuPDF (reparo do arquivo) alertam em 15 de 15, sem mencionar dados anexados; Ghostscript e pdftoppm não alertam \\\midrule
+Limpos (15) & Nenhum alerta em nenhuma ferramenta \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{EXP005: teste adicional com atualização incremental de PDF}\label{sec:exp005}
+
+Como documentos PDF podem ser editados por atualização incremental, este teste adicional, mantido separado das métricas principais, avalia o caso em que o anexo é seguido de uma nova revisão do documento. Neste teste, cada um dos cinco portadores PDF recebeu o MP3 curto, o MP3 longo ou o controle não MP3 e, em seguida, uma nova revisão incremental. O anexo deixa de ocupar o fim físico do arquivo e passa a ficar entre duas revisões válidas do documento. Foram avaliadas 15 amostras com anexo, 10 delas com MP3, e as 5 variantes limpas (Tabela~\ref{tab:exp005}).
+
+\begin{table}[!htbp]
+\centering
+\caption{EXP005: PDF com revisão incremental após o anexo (15 com anexo, 10 deles MP3; 5 limpos)}
+\label{tab:exp005}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Método} & \textbf{Anexos} & \textbf{MP3} & \textbf{Recuperação} \\
+ & \textbf{detectados (de 15)} & \textbf{identificados (de 10)} & \textbf{íntegra (de 10)} \\
+\midrule
+binwalk & -- & 10 & 0 \\
+Ingênuo & 15 (1 FP) & 10 & 0 \\
+Estrutural (após o fim lógico) & 0 & 0 & 0 \\
+Estrutural (cadeia de revisões) & \textbf{15 (0 FP)} & \textbf{10} & \textbf{10} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os 15 documentos continuaram sendo abertos por Ghostscript, pdftoppm e MuPDF, e nenhuma ferramenta emitiu alerta atribuível ao anexo: o qpdf apontou apenas uma inconsistência na referência cruzada gerada pela biblioteca de edição, também presente no portador limpo PDF03. A análise restrita ao trecho após o fim lógico não detectou nenhum anexo, pois a nova revisão faz o fim lógico voltar a coincidir com o fim físico do arquivo. O \texttt{binwalk} e o método ingênuo identificaram o MP3 pela etiqueta \texttt{ID3}, mas nenhuma recuperação foi íntegra, pois ambos incluíram os bytes da revisão que sucede o áudio. Somente a interpretação da cadeia de revisões, prevista na delimitação do problema, localizou os 15 anexos com o tamanho exato e recuperou os 10 MP3 com \mbox{SHA-256} idêntico ao da referência, sem classificar como MP3 os controles. O teste demonstra que um anexo pode permanecer em um PDF válido, sem qualquer alerta, mesmo depois de uma edição posterior do documento.
+
+\subsection{Discussão}\label{sec:discussao}
+
+Em relação ao problema de pesquisa, os resultados indicam que a interpretação estrutural do formato permite detectar os dados após o fim lógico sem falsos positivos e recuperar o áudio com integridade verificável, ao passo que a inspeção visual não revela o anexo: as 60 variantes foram exibidas pelos visualizadores com aparência idêntica à das variantes limpas. Os resultados suportam a hipótese quanto à precisão da detecção, com zero falsos positivos do analisador estrutural contra 4 do método ingênuo e 15 do \texttt{entropia.py}, e quanto à recuperação, com 30 recuperações íntegras contra 22 do método ingênuo. Ela não foi suportada quanto à identificação do MP3, em que as ferramentas de assinatura também acertaram todos os casos. Esse empate, contudo, depende de o áudio conter a etiqueta \texttt{ID3}: a base de assinaturas do \texttt{binwalk} reconhece o MP3 apenas por essa etiqueta, que é opcional, ao passo que o analisador estrutural valida os próprios quadros de áudio \cite{iso11172:1993}. A verificação experimental dessa diferença não fez parte do escopo deste trabalho e é indicada como trabalho futuro.
+
+Esses achados dialogam com a literatura. A ocultação de dados é caracterizada como técnica anti-forense \cite{garfinkel:2007a,conlan:2016}, mas os falsos positivos causados por estruturas legítimas, como a imagem MPF gravada pelo celular, a atualização incremental do PDF e as miniaturas EXIF, mostram que um achado binário isolado não indica, por si, uma ação anti-forense. Como os pixels dos portadores permanecem idênticos, a esteganálise estatística de imagens revisada por \cite{karampidis:2018} não se aplica diretamente a esse mecanismo, e a validação do conteúdo pela estrutura do formato, proposta por \cite{garfinkel:2007b} no contexto do \emph{carving}, mostrou-se adequada também para delimitar o áudio anexado. O teste adicional com PDF reforça esse ponto: a interpretação do fim lógico só é suficiente quando considera a estrutura completa do formato, inclusive a cadeia de revisões. O uso sistemático de \mbox{SHA-256}, recomendado por \cite{nist:2022}, foi o que permitiu distinguir a mera identificação do áudio de sua recuperação exata, distinção que as métricas de identificação, isoladamente, não revelam.
+
+% =====================================================================
+\section{Conclusões e Trabalhos Futuros}\label{sec:conclusao}
+% =====================================================================
+
+Este trabalho delimitou o tema amplo do TCC-I a um mecanismo específico de ocultação, a anexação de áudio MP3 após o fim lógico de arquivos JPEG, PNG e PDF, e o avaliou experimentalmente. As principais contribuições são: um corpus controlado e rastreável, com 15 portadores, 60 variantes e 60 mensagens EML, totalizando 138 arquivos registrados por \mbox{SHA-256}; a adaptação do gerador de referência para a geração automatizada e verificável do corpus; um analisador estrutural que interpreta cada formato, localiza os dados após o fim lógico, valida o MP3 por seus quadros e o recupera com integridade verificável; e uma avaliação comparativa com ferramentas genéricas, anexos de e-mail e leitores, complementada por um teste adicional com documentos PDF editados após o anexo.
+
+Os resultados mostram que a abertura normal de um arquivo não indica ausência de conteúdo adicional; que a medida de entropia e a busca pelo primeiro marcador de fim geram falsos positivos em estruturas legítimas; que o transporte MIME preserva integralmente o conteúdo anexado; que a recuperação íntegra exige delimitar corretamente o trecho oculto, o que o método ingênuo não fez nos portadores com estruturas legítimas após o primeiro marcador; e que, em documentos PDF editados após a anexação, o anexo só é localizado quando a cadeia de revisões é interpretada.
+
+Como trabalhos futuros, destacam-se: a avaliação de documentos PDF com assinatura digital; a avaliação da abertura em visualizadores de outras plataformas e em clientes de e-mail; a análise de áudios sem a etiqueta ID3; a ampliação do teste com PDF a revisões produzidas por outros editores; a extensão do analisador a outros formatos de portador e de áudio; e a investigação da ocultação dentro da estrutura dos formatos.
+
+\section*{Declaração de uso de ferramentas de Inteligência Artificial}
+
+Em atendimento aos arts.~6º a 9º do Regulamento de TCC do curso, declara-se o uso das seguintes ferramentas de Inteligência Artificial: \textbf{ChatGPT} (OpenAI), utilizado como apoio na organização inicial das ideias, estruturação do trabalho, esclarecimento de dúvidas e revisão textual; e \textbf{Claude} (Anthropic, modelo Claude Opus 5.5, por meio do Claude Code), utilizado para correção ortográfica e gramatical, revisão de clareza textual e identificação de inconsistências na redação. O autor revisou o conteúdo resultante desse apoio e permanece integralmente responsável pela veracidade das informações, pelos dados e resultados apresentados e pela adequação às normas acadêmicas.
+
+\bibliographystyle{sbc}
+\bibliography{referencias}
+
+\end{document}

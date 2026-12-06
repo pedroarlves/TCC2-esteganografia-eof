@@ -1,0 +1,65 @@
+nome original: IMG_20261018_210103.jpg
+A foto foi transferida do celular para o computador, via cabo usb, afim de manter todo o conteudo original da foto
+
+Confira se é mesmo JPEG e se tem EXIF e miniatura:
+                                                                                                                                                                                               
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ file corpus/original/jpeg/JPEG01.jpg
+
+    corpus/original/jpeg/JPEG01.jpg: JPEG image data, Exif standard: [TIFF image data, little-endian, direntries=17], baseline, precision 8, 3072x4096, components 3
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ exiftool -Make -Model -Software -ImageSize -ThumbnailLength -GPS:all corpus/original/jpeg/JPEG01.jpg
+    Make                            : Xiaomi
+    Camera Model Name               : POCO X7 Pro
+    Software                        : MediaTek Camera Application
+    Image Size                      : 3072x4096
+    Thumbnail Length                : 50432
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ exiftool -gps:all= -overwrite_original corpus/original/jpeg/JPEG01.jpg
+    Warning: [minor] Entries in IFD0 were out of sequence. Fixed. - corpus/original/jpeg/JPEG01.jpg
+        0 image files updated
+        1 image files unchanged
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 
+    
+
+4. Verifique a integridade e o final do arquivo
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ jpeginfo -c corpus/original/jpeg/JPEG01.jpg
+    corpus/original/jpeg/JPEG01.jpg  3072 x 4096 24bit N Exif,XMP,ICC,MPF,UNKNOWN 2646448 OK      
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ xxd corpus/original/jpeg/JPEG01.jpg | tail -3
+    00286180: 460f 1fcc 56bc 3270 08e9 5af0 bf43 e9cf  F...V.2p..Z..C..
+    00286190: 15ad 0b77 fc7d eb4e 238f c0ff 003a d08c  ...w.}.N#....:..
+    002861a0: f1f4 3572 3209 fa8e 2ad2 1edf 8d7f ffd9  ..5r2...*.......
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ grep -c $'\xff\xd9' corpus/original/jpeg/JPEG01.jpg 
+    3
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ xxd -p corpus/original/jpeg/JPEG01.jpg | tr -d '\n' | grep -o 'ffd9' | wc -l
+    36
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 
+
+5. Calcule o hash e congele o arquivo
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ sha256sum corpus/original/jpeg/JPEG01.jpg
+    e404f43a618faabdfc357b7ec91ee6e3ebfe3fdb8d87832b728ad18ef0448ad6  corpus/original/jpeg/JPEG01.jpg
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ stat -c '%s bytes' corpus/original/jpeg/JPEG01.jpg
+
+    2646448 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ chmod 444 corpus/original/jpeg/JPEG01.jpg 
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 

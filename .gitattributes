@@ -1,0 +1,2 @@
+# Preserva os bytes exatos de todos os arquivos (os SHA-256 dos manifestos dependem disso)
+* -text

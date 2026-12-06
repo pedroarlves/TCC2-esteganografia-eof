@@ -1,0 +1,6 @@
+# O analisador (analyzer/src/analisador.py) usa somente a biblioteca padrao do Python 3
+# (argparse, hashlib, re, struct, sys, zlib). Nao ha dependencias externas a instalar.
+#
+# Dependencias usadas apenas pelos scripts de apoio (instaladas pelo sistema, nao via pip):
+#   pypdf      -> tools/custom/insere_revisao.py (pacote python3-pypdf, versao 6.19)
+#   numpy      -> tools/professor/entropia.py    (pacote python3-numpy, versao 2.4)

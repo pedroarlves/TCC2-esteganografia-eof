@@ -1,0 +1,48 @@
+## 2026-10-21 18:04:55
+$ gcc -o gera geraEsteganografiaHospdeiroImagemEscondidoAudio.c
+geraEsteganografiaHospdeiroImagemEscondidoAudio.c:6:1: error: return type defaults to ‘int’ [-Wimplicit-int]
+    6 | main()
+      | ^~~~
+[falhou: exit 1]
+$ gcc -std=gnu89 -Wall -o gera ...
+geraEsteganografiaHospdeiroImagemEscondidoAudio.c:6:1: warning: return type defaults to ‘int’ [-Wreturn-type]
+    6 | main()
+      | ^~~~
+geraEsteganografiaHospdeiroImagemEscondidoAudio.c: In function ‘main’:
+geraEsteganografiaHospdeiroImagemEscondidoAudio.c:33:1: warning: control reaches end of non-void function [-Wreturn-type]
+   33 | }
+      | ^
+--- antes
+7e9c91ecd51c73384dc8292c0bdab82bfacdb9ec50b8a59311b8a9f78cb37b41  hellokitty.jpg
+3ac3266f07d83f38bab243cefe6fde44dc17cc737351bb4209bbec99b24ec23f  audio.mp3
+hellokitty.jpg 2150294
+audio.mp3 81127
+$ ./gera
+Esteganografia realizada com sucesso...
+
+--- depois
+2327f3a43b6b9f46ab087b35adf0d2963e94e3744e9fdbd54c86230abc5e51ad  hellokitty.jpg
+hellokitty.jpg 2231422
+--- fronteira
+0020cf86: 23e3 b13d a890 9264 5ced dc54 dabf ffd9  #..=...d\..T....
+0020cf96: 4944 3304 0000 0000 0022 5453 5345 0000  ID3......"TSSE..
+0020cfa6: 000e 0000 034c 6176 6636 332e 312e 3130  .....Lavf63.1.10
+--- final
+00220c6e: aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa  ................
+00013cd7: aaaa aaaa aaaa aaaa aaaa aaaa aaaa aaaa  ................
+7b26740fe60e2b0a95bc2c624bd42e95c62803d1351b49765f9f2be4aeba440a  recuperado.mp3
+3ac3266f07d83f38bab243cefe6fde44dc17cc737351bb4209bbec99b24ec23f  audio.mp3
+recuperado.mp3 81128
+cmp: Fim de arquivo (EOF) em ‘audio.mp3’ após byte 81127, na linha 292
+--- ferramentas
+hellokitty.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 3072x4096, components 3
+hellokitty.jpg                   3072 x 4096 24bit N JFIF                     2231422 OK      
+[FORMAT]
+duration=5.000000
+[/FORMAT]
+$ entropia.py
+Arquivo analisado: hellokitty.jpg
+Arquivos embutidos detectados: Imagem JPEG, Áudio MP3
+Entropia alta: Sim
+Índice de anomalia: 0.01
+Padrões anormais detectados: Não

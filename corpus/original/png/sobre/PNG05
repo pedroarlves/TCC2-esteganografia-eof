@@ -1,0 +1,40 @@
+Arquivo original:
+
+Sobre:
+   # PNG05 — pequeno e indexado (paleta de 64 cores, 25% do tamanho)
+
+Tratamento:                                                                                                                                                                                             
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ magick "$S" -resize 25% -colors 64 -define png:exclude-chunks=date,time PNG8:corpus/original/png/PNG05.png
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ F=corpus/original/png/PNG05.png
+    file "$F"
+    pngcheck -v "$F"
+    xxd "$F" | tail -2
+    python3 -c "import sys;d=open(sys.argv[1],'rb').read();print('IEND:',d.count(b'IEND'),'| ultima pos IEND:',d.rfind(b'IEND'),'| termina com IEND+CRC:',d.endswith(b'IEND\xaeB\x60\x82'))" "$F"
+    sha256sum "$F"; stat -c '%s bytes' "$F"
+    chmod 444 "$F"
+    corpus/original/png/PNG05.png: PNG image data, 480 x 270, 8-bit colormap, non-interlaced
+    zlib warning:  different version (expected 1.3.1, using 1.3.2)
+
+    File: corpus/original/png/PNG05.png (16353 bytes)
+    chunk IHDR at offset 0x0000c, length 13
+        480 x 270 image, 8-bit palette, non-interlaced
+    chunk cHRM at offset 0x00025, length 32
+        White x = 0.31270 y = 0.32900,  Red x = 0.64000 y = 0.33000
+        Green x = 0.30000 y = 0.60000,  Blue x = 0.15000 y = 0.06000
+    chunk PLTE at offset 0x00051, length 186: 62 palette entries
+    chunk IDAT at offset 0x00117, length 16054
+        zlib: deflated, 32K window, maximum compression
+    chunk IEND at offset 0x03fd9, length 0
+    No errors detected in corpus/original/png/PNG05.png (5 chunks, 87.4% compression).
+    00003fd0: bd24 f69c a800 0000 0049 454e 44ae 4260  .$.......IEND.B`
+    00003fe0: 82                                       .
+    IEND: 1 | ultima pos IEND: 16345 | termina com IEND+CRC: True
+    8e1f143067a2d2bff11561b4431c20e955a5f80ac8b2d15b0687dcd8af920592  corpus/original/png/PNG05.png
+    16353 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 

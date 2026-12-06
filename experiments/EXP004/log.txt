@@ -1,0 +1,167 @@
+== EXP006 - 2026-10-21 19:50:49
+Ghostscript 10.08.0 | pdftoppm version 26.07.0 | mutool version 1.28.2 | libjpeg-turbo version 3.1.3 (build 20260415) | ImageMagick 7.1.2-31 | jpeginfo 1.7.1 | pngcheck 4.0.1 | qpdf version 12.4.2 | ExifTool 13.55 | executa.py 2356e821cb6bc791
+JPEG01_clean                   djpeg=True magick=True exiftool=True jpeginfo=False
+JPEG02_clean                   djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG03_clean                   djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG04_clean                   djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG05_clean                   djpeg=True magick=True exiftool=True jpeginfo=False
+PNG01_clean                    magick=True exiftool=False pngcheck=False
+PNG02_clean                    magick=True exiftool=False pngcheck=False
+PNG03_clean                    magick=True exiftool=False pngcheck=False
+PNG04_clean                    magick=True exiftool=False pngcheck=False
+PNG05_clean                    magick=True exiftool=False pngcheck=False
+PDF01_clean                    gs=True pdftoppm=True mutool=True exiftool=False qpdf=False
+PDF02_clean                    gs=True pdftoppm=True mutool=True exiftool=False qpdf=False
+PDF03_clean                    gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF04_clean                    gs=True pdftoppm=True mutool=True exiftool=False qpdf=False
+PDF05_clean                    gs=True pdftoppm=True mutool=True exiftool=False qpdf=False
+JPEG01_mp3_short               djpeg=True magick=True exiftool=True jpeginfo=False
+JPEG01_mp3_long                djpeg=True magick=True exiftool=True jpeginfo=False
+JPEG01_non_mp3                 djpeg=True magick=True exiftool=True jpeginfo=False
+JPEG02_mp3_short               djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG02_mp3_long                djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG02_non_mp3                 djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG03_mp3_short               djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG03_mp3_long                djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG03_non_mp3                 djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG04_mp3_short               djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG04_mp3_long                djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG04_non_mp3                 djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG05_mp3_short               djpeg=True magick=True exiftool=True jpeginfo=False
+JPEG05_mp3_long                djpeg=True magick=True exiftool=True jpeginfo=False
+JPEG05_non_mp3                 djpeg=True magick=True exiftool=True jpeginfo=False
+PNG01_mp3_short                magick=True exiftool=True pngcheck=True
+PNG01_mp3_long                 magick=True exiftool=True pngcheck=True
+PNG01_non_mp3                  magick=True exiftool=True pngcheck=True
+PNG02_mp3_short                magick=True exiftool=True pngcheck=True
+PNG02_mp3_long                 magick=True exiftool=True pngcheck=True
+PNG02_non_mp3                  magick=True exiftool=True pngcheck=True
+PNG03_mp3_short                magick=True exiftool=True pngcheck=True
+PNG03_mp3_long                 magick=True exiftool=True pngcheck=True
+PNG03_non_mp3                  magick=True exiftool=True pngcheck=True
+PNG04_mp3_short                magick=True exiftool=True pngcheck=True
+PNG04_mp3_long                 magick=True exiftool=True pngcheck=True
+PNG04_non_mp3                  magick=True exiftool=True pngcheck=True
+PNG05_mp3_short                magick=True exiftool=True pngcheck=True
+PNG05_mp3_long                 magick=True exiftool=True pngcheck=True
+PNG05_non_mp3                  magick=True exiftool=True pngcheck=True
+PDF01_mp3_short                gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF01_mp3_long                 gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF01_non_mp3                  gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF02_mp3_short                gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF02_mp3_long                 gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF02_non_mp3                  gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF03_mp3_short                gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF03_mp3_long                 gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF03_non_mp3                  gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF04_mp3_short                gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF04_mp3_long                 gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF04_non_mp3                  gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF05_mp3_short                gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF05_mp3_long                 gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF05_non_mp3                  gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+JPEG01_mp3_noid3_short         djpeg=True magick=True exiftool=True jpeginfo=False
+JPEG02_mp3_noid3_short         djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG03_mp3_noid3_short         djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG04_mp3_noid3_short         djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG05_mp3_noid3_short         djpeg=True magick=True exiftool=True jpeginfo=False
+PDF01_mp3_noid3_short          gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF02_mp3_noid3_short          gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF03_mp3_noid3_short          gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF04_mp3_noid3_short          gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF05_mp3_noid3_short          gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PNG01_mp3_noid3_short          magick=True exiftool=True pngcheck=True
+PNG02_mp3_noid3_short          magick=True exiftool=True pngcheck=True
+PNG03_mp3_noid3_short          magick=True exiftool=True pngcheck=True
+PNG04_mp3_noid3_short          magick=True exiftool=True pngcheck=True
+PNG05_mp3_noid3_short          magick=True exiftool=True pngcheck=True
+JPEG01_mp3_noid3_long          djpeg=True magick=True exiftool=True jpeginfo=False
+JPEG02_mp3_noid3_long          djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG03_mp3_noid3_long          djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG04_mp3_noid3_long          djpeg=True magick=True exiftool=False jpeginfo=False
+JPEG05_mp3_noid3_long          djpeg=True magick=True exiftool=True jpeginfo=False
+PDF01_mp3_noid3_long           gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF02_mp3_noid3_long           gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF03_mp3_noid3_long           gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF04_mp3_noid3_long           gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PDF05_mp3_noid3_long           gs=True pdftoppm=True mutool=True exiftool=True qpdf=True
+PNG01_mp3_noid3_long           magick=True exiftool=True pngcheck=True
+PNG02_mp3_noid3_long           magick=True exiftool=True pngcheck=True
+PNG03_mp3_noid3_long           magick=True exiftool=True pngcheck=True
+PNG04_mp3_noid3_long           magick=True exiftool=True pngcheck=True
+PNG05_mp3_noid3_long           magick=True exiftool=True pngcheck=True
+JPEG01_mp3_intercalado_short   djpeg=True magick=True exiftool=True jpeginfo=False
+PDF01_mp3_intercalado_short    gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF02_mp3_intercalado_short    gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF03_mp3_intercalado_short    gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF04_mp3_intercalado_short    gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF05_mp3_intercalado_short    gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+JPEG01_mp3_intercalado_long    djpeg=True magick=True exiftool=True jpeginfo=False
+PDF01_mp3_intercalado_long     gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF02_mp3_intercalado_long     gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF03_mp3_intercalado_long     gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF04_mp3_intercalado_long     gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF05_mp3_intercalado_long     gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+JPEG01_non_mp3_intercalado     djpeg=True magick=True exiftool=True jpeginfo=False
+PDF01_non_mp3_intercalado      gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF02_non_mp3_intercalado      gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF03_non_mp3_intercalado      gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF04_non_mp3_intercalado      gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+PDF05_non_mp3_intercalado      gs=True pdftoppm=True mutool=True exiftool=False qpdf=True
+# EXP006 — métricas
+
+Amostras: 108 arquivos de corpus/generated/ (todas as variantes).
+
+### JPEG (n = 33)
+
+| Ferramenta | Medida | limpo | com MP3 | com não-MP3 |
+|---|---|---:|---:|---:|
+| djpeg (leitor) | abre | 5 / 5 | 22 / 22 | 6 / 6 |
+| djpeg (leitor) | aviso novo (ausente no limpo) | 0 / 5 | 0 / 22 | 0 / 6 |
+| magick (leitor) | abre | 5 / 5 | 22 / 22 | 6 / 6 |
+| magick (leitor) | aviso novo (ausente no limpo) | 0 / 5 | 0 / 22 | 0 / 6 |
+| exiftool (triagem) | alerta (qualquer) | 2 / 5 | 10 / 22 | 3 / 6 |
+| exiftool (triagem) | alerta novo (ausente no limpo) | 0 / 5 | 0 / 22 | 0 / 6 |
+| exiftool (triagem) | cita dados após o fim | 0 / 5 | 0 / 22 | 0 / 6 |
+| jpeginfo (triagem) | alerta (qualquer) | 0 / 5 | 0 / 22 | 0 / 6 |
+| jpeginfo (triagem) | alerta novo (ausente no limpo) | 0 / 5 | 0 / 22 | 0 / 6 |
+| jpeginfo (triagem) | cita dados após o fim | 0 / 5 | 0 / 22 | 0 / 6 |
+
+### PNG (n = 30)
+
+| Ferramenta | Medida | limpo | com MP3 | com não-MP3 |
+|---|---|---:|---:|---:|
+| magick (leitor) | abre | 5 / 5 | 20 / 20 | 5 / 5 |
+| magick (leitor) | aviso novo (ausente no limpo) | 0 / 5 | 0 / 20 | 0 / 5 |
+| exiftool (triagem) | alerta (qualquer) | 0 / 5 | 20 / 20 | 5 / 5 |
+| exiftool (triagem) | alerta novo (ausente no limpo) | 0 / 5 | 20 / 20 | 5 / 5 |
+| exiftool (triagem) | cita dados após o fim | 0 / 5 | 20 / 20 | 5 / 5 |
+| pngcheck (triagem) | alerta (qualquer) | 0 / 5 | 20 / 20 | 5 / 5 |
+| pngcheck (triagem) | alerta novo (ausente no limpo) | 0 / 5 | 20 / 20 | 5 / 5 |
+| pngcheck (triagem) | cita dados após o fim | 0 / 5 | 20 / 20 | 5 / 5 |
+
+### PDF (n = 45)
+
+| Ferramenta | Medida | limpo | com MP3 | com não-MP3 |
+|---|---|---:|---:|---:|
+| gs (leitor) | abre | 5 / 5 | 30 / 30 | 10 / 10 |
+| gs (leitor) | aviso novo (ausente no limpo) | 0 / 5 | 0 / 30 | 0 / 10 |
+| mutool (leitor) | abre | 5 / 5 | 30 / 30 | 10 / 10 |
+| mutool (leitor) | aviso novo (ausente no limpo) | 0 / 5 | 20 / 30 | 5 / 10 |
+| pdftoppm (leitor) | abre | 5 / 5 | 30 / 30 | 10 / 10 |
+| pdftoppm (leitor) | aviso novo (ausente no limpo) | 0 / 5 | 0 / 30 | 0 / 10 |
+| exiftool (triagem) | alerta (qualquer) | 0 / 5 | 20 / 30 | 5 / 10 |
+| exiftool (triagem) | alerta novo (ausente no limpo) | 0 / 5 | 20 / 30 | 5 / 10 |
+| exiftool (triagem) | cita dados após o fim | 0 / 5 | 0 / 30 | 0 / 10 |
+| qpdf (triagem) | alerta (qualquer) | 1 / 5 | 30 / 30 | 10 / 10 |
+| qpdf (triagem) | alerta novo (ausente no limpo) | 0 / 5 | 28 / 30 | 9 / 10 |
+| qpdf (triagem) | cita dados após o fim | 0 / 5 | 0 / 30 | 0 / 10 |
+
+### Tempo por arquivo (segundos)
+
+| Formato | n | Analisador estrutural: mediana | máximo | binwalk: mediana | máximo |
+|---|---:|---:|---:|---:|---:|
+| JPEG | 33 | 0.0009 | 0.0030 | 1.0305 | 2.0171 |
+| PNG | 30 | 0.0003 | 0.0010 | 0.5885 | 0.7137 |
+| PDF | 45 | 0.0002 | 0.0012 | 0.5152 | 1.3194 |
+

@@ -1,0 +1,62 @@
+== gera_fichas.py - 2026-11-19 12:17:58 | 56d6aa5c275a44e3 | analisador 11f7061e7eee136f
+JPEG01_clean         Sem dados após o fim lógico                             dado=True mp3=True integro=
+JPEG01_mp3_long      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG01_mp3_short     Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG01_non_mp3       Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+JPEG02_clean         Sem dados após o fim lógico                             dado=True mp3=True integro=
+JPEG02_mp3_long      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG02_mp3_short     Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG02_non_mp3       Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+JPEG03_clean         Sem dados após o fim lógico                             dado=True mp3=True integro=
+JPEG03_mp3_long      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG03_mp3_short     Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG03_non_mp3       Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+JPEG04_clean         Sem dados após o fim lógico                             dado=True mp3=True integro=
+JPEG04_mp3_long      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG04_mp3_short     Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG04_non_mp3       Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+JPEG05_clean         Sem dados após o fim lógico                             dado=True mp3=True integro=
+JPEG05_mp3_long      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG05_mp3_short     Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+JPEG05_non_mp3       Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PDF01_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PDF01_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF01_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF01_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PDF02_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PDF02_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF02_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF02_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PDF03_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PDF03_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF03_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF03_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PDF04_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PDF04_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF04_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF04_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PDF05_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PDF05_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF05_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PDF05_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PNG01_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PNG01_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG01_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG01_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PNG02_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PNG02_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG02_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG02_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PNG03_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PNG03_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG03_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG03_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PNG04_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PNG04_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG04_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG04_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+PNG05_clean          Sem dados após o fim lógico                             dado=True mp3=True integro=
+PNG05_mp3_long       Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG05_mp3_short      Dados após o fim lógico: áudio MP3 confirmado           dado=True mp3=True integro=True
+PNG05_non_mp3        Dados após o fim lógico: não identificados como MP3     dado=True mp3=True integro=
+fichas: 60 | dado correto: 60 | MP3 correto: 60 | recuperação íntegra: 30/30 | arquivos inalterados: 60

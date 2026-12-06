@@ -1,0 +1,34 @@
+nome original: IMG_20261018_210103.jpg
+nome original2: JPEG01.jpg
+A foto foi transferida do celular para o computador, via cabo usb, afim de manter todo o conteudo original da foto,depois foi realizado a copia da JPEG01, convertendo o mesmo para jpeg progressivo
+
+Comando:                                                                                                                                                                                             
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ jpegtran -copy none -progressive corpus/original/jpeg/JPEG01.jpg > corpus/original/jpeg/JPEG03.jpg 
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ cd ~/Documentos/TCC2
+    F=corpus/original/jpeg/JPEG03.jpg
+    file "$F"
+    exiftool -Make -Model -ImageSize -ThumbnailLength -MPF:NumberOfImages -GPS:all "$F"
+    jpeginfo -c "$F"
+    xxd "$F" | tail -2
+    python3 -c "import sys;d=open(sys.argv[1],'rb').read();print('FF D9:',d.count(b'\xff\xd9'),'| FF D8 FF:',d.count(b'\xff\xd8\xff'),'| termina em FFD9:',d.endswith(b'\xff\xd9'))" "$F"
+    sha256sum "$F"; stat -c '%s bytes' "$F"
+    chmod 444 "$F"
+    corpus/original/jpeg/JPEG03.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, progressive, precision 8, 3072x4096, components 3
+    Image Size                      : 3072x4096
+    corpus/original/jpeg/JPEG03.jpg  3072 x 4096 24bit P JFIF                     2069728 OK      
+    001f94c0: 723c 2b7d 3d32 ca35 6d71 076a e5e6 0a90  r<+}=2.5mq.j....
+    001f94d0: ed38 09cb 6163 d74b d46a d9d3 b27f ffd9  .8..ac.K.j......
+    FF D9: 1 | FF D8 FF: 1 | termina em FFD9: True
+    1c40f29d4624b527cad3a585d5180bcce2e9208a18552378c577ff18a1b3d531  corpus/original/jpeg/JPEG03.jpg
+    2069728 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 
+
+
+Variação que ele traz:
+
+    Vários SOS. O analisador precisa pular várias varreduras até o EOI

@@ -1,0 +1,37 @@
+nome original: IMG_20261018_210255.jpg
+
+A foto foi transferida do celular para o computador, via cabo usb, afim de manter todo o conteudo original da foto
+
+Comando:                                                                                                                                                        
+   
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ cp corpus/original/jpeg/possiveis/IMG_20261018_210255.jpg corpus/original/jpeg/JPEG05.jpg
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ cd ~/Documentos/TCC2
+    F=corpus/original/jpeg/JPEG05.jpg
+    file "$F"
+    exiftool -Make -Model -ImageSize -ThumbnailLength -MPF:NumberOfImages -GPS:all "$F"
+    jpeginfo -c "$F"
+    xxd "$F" | tail -2
+    python3 -c "import sys;d=open(sys.argv[1],'rb').read();print('FF D9:',d.count(b'\xff\xd9'),'| FF D8 FF:',d.count(b'\xff\xd8\xff'),'| termina em FFD9:',d.endswith(b'\xff\xd9'))" "$F"
+    sha256sum "$F"; stat -c '%s bytes' "$F"
+    chmod 444 "$F"
+    corpus/original/jpeg/JPEG05.jpg: JPEG image data, Exif standard: [TIFF image data, little-endian, direntries=17], baseline, precision 8, 8192x6144, components 3
+    Make                            : Xiaomi
+    Camera Model Name               : POCO X7 Pro
+    Image Size                      : 8192x6144
+    Thumbnail Length                : 50432
+    corpus/original/jpeg/JPEG05.jpg  8192 x 6144 24bit N Exif,XMP,ICC,UNKNOWN     7030146 OK      
+    006b4570: 7a43 8c64 9e86 9c50 3ae0 75ef 537d 419f  zC.d...P:.u.S}A.
+    006b4580: ffd9                                     ..
+    FF D9: 2 | FF D8 FF: 2 | termina em FFD9: True
+    74814bd75e45533f90551197fa08d23ea72392f6dde14b068fd571f33afb1b4c  corpus/original/jpeg/JPEG05.jpg
+    7030146 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 
+
+Variação que ele traz:
+
+    Arquivo grande, outra cena, provavelmente também MPF (um 2º caso de excedente legítimo)

@@ -1,0 +1,53 @@
+SOBRE:
+    PDF02: outro produtor (ImageMagick), com uma página de imagem
+
+TRATAMENTO:
+                                                                                                                                                                                       
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ magick corpus/original/png/PNG05.png corpus/original/pdf/PDF02.pdf
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ F=corpus/original/pdf/PDF02.pdf
+    file "$F"
+    pdfinfo "$F"
+    qpdf --check "$F"
+    tail -c 48 "$F" | xxd
+    python3 -c "import sys;d=open(sys.argv[1],'rb').read();p=d.rfind(b'%%EOF');print('%%EOF:',d.count(b'%%EOF'),'| posicoes:',[i for i in range(len(d)) if d.startswith(b'%%EOF',i)],'| bytes apos o ultimo %%EOF:',d[p+5:])" "$F"
+    sha256sum "$F"; stat -c '%s bytes' "$F"
+    chmod 444 "$F"
+    corpus/original/pdf/PDF02.pdf: PDF document, version 1.3, 1 page(s)
+    Title:           PDF02
+    Author:          https://imagemagick.org
+    Creator:         https://imagemagick.org
+    Producer:        https://imagemagick.org
+    CreationDate:    Wed Oct 21 02:08:49 2026 -03
+    ModDate:         Wed Oct 21 02:08:49 2026 -03
+    Custom Metadata: no
+    Metadata Stream: no
+    Tagged:          no
+    UserProperties:  no
+    Suspects:        no
+    Form:            none
+    JavaScript:      no
+    Pages:           1
+    Encrypted:       no
+    Page size:       480 x 270 pts
+    Page rot:        0
+    File size:       17929 bytes
+    Optimized:       no
+    PDF version:     1.3
+    checking corpus/original/pdf/PDF02.pdf
+    PDF Version: 1.3
+    File is not encrypted
+    File is not linearized
+    No syntax or stream encoding errors found; the file may still contain
+    errors that qpdf cannot detect
+    00000000: 6e66 6f20 3137 2030 2052 0a2f 526f 6f74  nfo 17 0 R./Root
+    00000010: 2031 2030 2052 0a3e 3e0a 7374 6172 7478   1 0 R.>>.startx
+    00000020: 7265 660a 3137 3438 390a 2525 454f 460a  ref.17489.%%EOF.
+    %%EOF: 1 | posicoes: [17923] | bytes apos o ultimo %%EOF: b'\n'
+    34521b197f2cc85b39f18e5d2998dbed2b588ac1ea26e0f2ccb9ec5ed2744a0b  corpus/original/pdf/PDF02.pdf
+    17929 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 

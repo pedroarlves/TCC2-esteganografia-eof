@@ -1,0 +1,90 @@
+SOBRE:
+    PDF05: pdflatex com um JPEG embutido (bytes FF D8…FF D9 dentro do PDF)
+
+TRATAMENTO:
+                                                                                                                                                                                               
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ cat > corpus/original/pdf/fonte/PDF05.tex <<'EOF'
+    \documentclass{article}
+    \usepackage{graphicx}
+    \begin{document}
+    Amostra PDF05 do corpus experimental do TCC2, com imagem JPEG embutida.
+
+    \includegraphics[width=\linewidth]{../../jpeg/JPEG04.jpg}
+    \end{document}
+    EOF
+    (cd corpus/original/pdf/fonte && pdflatex PDF05.tex)
+    cp corpus/original/pdf/fonte/PDF05.pdf corpus/original/pdf/PDF05.pdf
+    This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=pdflatex)
+    restricted \write18 enabled.
+    entering extended mode
+    (./PDF05.tex
+    LaTeX2e <2026-06-01>
+    L3 programming layer <2026-08-10>
+    (/usr/share/texlive/texmf-dist/tex/latex/base/article.cls
+    Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+    (/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo))
+    (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+    (/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty)
+    (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+    (/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+    (/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+    (/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def)))
+    (/usr/share/texlive/texmf-dist/tex/latex/l3kernel/l3backend-pdftex.def)
+    No file PDF05.aux.
+    (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+    [Loading MPS to PDF converter (version 2006.09.02).]
+    ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+    (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+    Overfull \hbox (15.0pt too wide) in paragraph at lines 6--7
+    [][] 
+    [1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map} <../../jpeg/JPEG04.jpg>]
+    (./PDF05.aux) )
+    (see the transcript file for additional information)</usr/share/texlive/texmf-d
+    ist/fonts/type1/public/amsfonts/cm/cmr10.pfb>
+    Output written on PDF05.pdf (1 page, 138198 bytes).
+    Transcript written on PDF05.log.
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ F=corpus/original/pdf/PDF05.pdf
+    file "$F"
+    pdfinfo "$F"
+    qpdf --check "$F"
+    tail -c 48 "$F" | xxd
+    python3 -c "import sys;d=open(sys.argv[1],'rb').read();p=d.rfind(b'%%EOF');print('%%EOF:',d.count(b'%%EOF'),'| posicoes:',[i for i in range(len(d)) if d.startswith(b'%%EOF',i)],'| bytes apos o ultimo %%EOF:',d[p+5:])" "$F"
+    sha256sum "$F"; stat -c '%s bytes' "$F"
+    chmod 444 "$F"
+    corpus/original/pdf/PDF05.pdf: PDF document, version 1.7
+    Creator:         TeX
+    Producer:        pdfTeX-1.40.29
+    CreationDate:    Wed Oct 21 02:11:25 2026 -03
+    ModDate:         Wed Oct 21 02:11:25 2026 -03
+    Custom Metadata: yes
+    Metadata Stream: no
+    Tagged:          no
+    UserProperties:  no
+    Suspects:        no
+    Form:            none
+    JavaScript:      no
+    Pages:           1
+    Encrypted:       no
+    Page size:       612 x 792 pts (letter)
+    Page rot:        0
+    File size:       138198 bytes
+    Optimized:       no
+    PDF version:     1.7
+    checking corpus/original/pdf/PDF05.pdf
+    PDF Version: 1.7
+    File is not encrypted
+    File is not linearized
+    No syntax or stream encoding errors found; the file may still contain
+    errors that qpdf cannot detect
+    00000000: 7c35 3eca f406 4d0a 656e 6473 7472 6561  |5>...M.endstrea
+    00000010: 6d0a 656e 646f 626a 0a73 7461 7274 7872  m.endobj.startxr
+    00000020: 6566 0a31 3337 3838 330a 2525 454f 460a  ef.137883.%%EOF.
+    %%EOF: 1 | posicoes: [138192] | bytes apos o ultimo %%EOF: b'\n'
+    e64c8e1dff0dd5b90e2968d0af74ae102d5fe0caf03f7642de7cf81df4f5e50c  corpus/original/pdf/PDF05.pdf
+    138198 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 

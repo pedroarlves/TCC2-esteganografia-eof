@@ -1,0 +1,55 @@
+nome original: IMG_20261018_210103.jpg
+nome original2: JPEG01.jpg
+A foto foi transferida do celular para o computador, via cabo usb, afim de manter todo o conteudo original da foto,depos foi realizado a copia da JPEG01, para trazera JPEG01 sem EXIF e sem MPF
+
+realizado:
+    cd ~/Documentos/TCC2
+    jpegtran -copy none -optimize corpus/original/jpeg/JPEG01.jpg > corpus/original/jpeg/JPEG02.jpg
+
+Depois verifique, como no JPEG01:
+
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ jpegtran -copy none -optimize corpus/original/jpeg/JPEG01.jpg > corpus/original/jpeg/JPEG02.jpg
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ file corpus/original/jpeg/JPEG02.jpg
+    corpus/original/jpeg/JPEG02.jpg: JPEG image data, JFIF standard 1.01, aspect ratio, density 1x1, segment length 16, baseline, precision 8, 3072x4096, components 3
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ exiftool -ThumbnailLength -MPF:NumberOfImages -GPS:all corpus/original/jpeg/JPEG02.jpg
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ jpeginfo -c corpus/original/jpeg/JPEG02.jpg
+    corpus/original/jpeg/JPEG02.jpg  3072 x 4096 24bit N JFIF                     2150294 OK      
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ xxd corpus/original/jpeg/JPEG02.jpg | tail -3
+    0020cf70: de98 2376 7342 24b7 2a72 b223 3528 312b  ..#vsB$.*r.#5(1+
+    0020cf80: 96ef 039a 886d 23e3 b13d a890 9264 5ced  .....m#..=...d\.
+    0020cf90: dc54 dabf ffd9                           .T....
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ python3 -c "d=open('corpus/original/jpeg/JPEG02.jpg','rb').read(); print('FF D9:', d.count(b'\xff\xd9'), '| FF D8 FF:', d.count(b'\xff\xd8\xff'))"
+    FF D9: 1 | FF D8 FF: 1
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ sha256sum corpus/original/jpeg/JPEG02.jpg
+    7e9c91ecd51c73384dc8292c0bdab82bfacdb9ec50b8a59311b8a9f78cb37b41  corpus/original/jpeg/JPEG02.jpg
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ stat -c '%s bytes' corpus/original/jpeg/JPEG02.jpg
+    2150294 bytes
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ chmod 444 corpus/original/jpeg/JPEG02.jpg
+                                                                                                                                                                                                
+    ┌──(user㉿kali)-[~/Documentos/TCC2]
+    └─$ 
+
+
+O que esperar:
+- o exiftool não mostra nem miniatura nem MPF;
+- o jpeginfo dá OK, sem a lista Exif,XMP,ICC,MPF;
+- o arquivo termina em ffd9;
+- aparece 1 FF D9 e 1 FF D8 FF;
+- o tamanho fica menor que 2.239.070 bytes, o tamanho da imagem principal do JPEG01.
