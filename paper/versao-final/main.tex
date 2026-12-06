@@ -39,7 +39,7 @@ Appending data after the logical end of a file hides content in images and docum
 \end{abstract}
 
 \begin{resumo}
-A anexação de dados após o fim lógico de um arquivo oculta conteúdo em imagens e documentos que continuam abrindo normalmente. Este trabalho constrói e avalia um procedimento pericial para detectar, identificar e recuperar áudios MP3 anexados a arquivos JPEG, PNG e PDF. Em um corpus de 60 variantes de 15 portadores, um analisador estrutural foi comparado a ferramentas de assinatura. O analisador não gerou falsos positivos e recuperou os 30 MP3 com hash idêntico, enquanto a busca pelo primeiro marcador de fim falhou em estruturas legítimas. O anexo foi preservado nas 60 mensagens de e-mail e, em PDFs editados após a anexação, só a cadeia de revisões o revelou. Interpretar a estrutura do formato mostrou-se necessário para distinguir dados anexados de estruturas legítimas.
+A anexação de dados após o fim lógico de um arquivo oculta conteúdo em imagens e documentos que continuam abrindo normalmente. Este trabalho constrói e avalia um procedimento pericial para detectar, identificar e recuperar áudios MP3 anexados a arquivos JPEG, PNG e PDF. Em 60 variantes de 15 portadores, um analisador estrutural foi comparado a ferramentas de assinatura. O analisador não gerou falsos positivos e recuperou os 30 MP3 com hash idêntico, enquanto a busca pelo primeiro marcador falhou em estruturas legítimas. O anexo foi preservado nas 60 mensagens de e-mail e, em PDFs editados após a anexação, só a cadeia de revisões o revelou. Interpretar a estrutura do formato é necessário para distinguir o anexo de estruturas legítimas.
 \end{resumo}
 
 % =====================================================================
@@ -89,7 +89,7 @@ O \emph{fim lógico} é a posição em que termina a estrutura reconhecida pelo 
 
 \subsection{Integridade, cadeia de custódia e artefatos digitais}
 
-A preservação da evidência exige registrar as operações realizadas e verificar a integridade dos arquivos por funções \emph{hash}, permitindo comparar cópias e conteúdos recuperados \cite{nist:2022}. As normas ABNT NBR ISO/IEC 27037 e ISO/IEC 27042 estabelecem diretrizes, respectivamente, para a identificação, coleta, aquisição e preservação da evidência digital e para sua análise e interpretação \cite{abnt:27037,iso:27042}. No Brasil, a cadeia de custódia é disciplinada pelos arts.~\mbox{158-A} a \mbox{158-F} do Código de Processo Penal \cite{brasil:cpp}. \cite{harichandran:2016} propõem uma definição formal de artefatos forenses digitais para padronizar sua descrição entre investigadores e ferramentas; \cite{li:2019} propõem um arcabouço baseado em \emph{blockchain} para preservar a autenticidade e a rastreabilidade das evidências em ambientes de Internet das Coisas; e \cite{reedy:2023}, ao revisar a evidência digital no período de 2019 a 2022, observa que cada vez mais evidências digitais estão armazenadas em sistemas embarcados, o que exige a adaptação dos métodos forenses. Neste trabalho, esses princípios orientam o registro de cada amostra com \mbox{SHA-256}, a separação entre originais e cópias de trabalho e a descrição de cada região suspeita por formato, deslocamento e tamanho.
+A preservação da evidência exige registrar as operações realizadas e verificar a integridade dos arquivos por funções \emph{hash}, permitindo comparar cópias e conteúdos recuperados \cite{nist:2022}. As normas ABNT NBR ISO/IEC 27037 e ISO/IEC 27042 estabelecem diretrizes, respectivamente, para a identificação, coleta, aquisição e preservação da evidência digital e para sua análise e interpretação \cite{abnt:27037,iso:27042}. No Brasil, a cadeia de custódia é disciplinada pelos arts.~\mbox{158-A} a \mbox{158-F} do Código de Processo Penal \cite{brasil:cpp}. Neste trabalho, esses princípios orientam o registro de cada amostra com \mbox{SHA-256}, a separação entre originais e cópias de trabalho e a descrição de cada região suspeita por formato, deslocamento e tamanho.
 
 \subsection{Ferramentas de triagem e trabalhos correlatos}
 
@@ -107,9 +107,7 @@ A pesquisa é aplicada e experimental. Cada arquivo do corpus constitui uma unid
 
 \subsection{Ambiente e ferramentas}
 
-Os experimentos foram executados em Kali Linux Rolling \cite{kali}. A Tabela~\ref{tab:ferramentas} relaciona as ferramentas e suas funções. Os geradores e o analisador foram escritos em C, compilado com GCC \cite{gcc}, e em Python \cite{python}, utilizando apenas a biblioteca padrão.
-
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Ferramentas utilizadas e suas funções no trabalho}
 \label{tab:ferramentas}
@@ -131,6 +129,8 @@ Python \texttt{email} (3.14), coreutils (9.10) & Mensagens EML locais; \mbox{SHA
 \bottomrule
 \end{tabular}
 \end{table}
+
+Os experimentos foram executados em Kali Linux Rolling \cite{kali}. A Tabela~\ref{tab:ferramentas} relaciona as ferramentas e suas funções. Os geradores e o analisador foram escritos em C, compilado com GCC \cite{gcc}, e em Python \cite{python}, utilizando apenas a biblioteca padrão.
 
 \subsection{Corpus experimental}
 

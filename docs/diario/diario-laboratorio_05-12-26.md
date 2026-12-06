@@ -19,6 +19,11 @@
   - Resumo e abstract: entraram o resultado das 60 mensagens de e-mail e o do EXP005. Para manter o limite de 10 linhas do modelo, o resumo ficou com 780 caracteres, contra 781 antes, e o abstract com 770, contra 735;
   - Nova subseção 5.6, Ameaças à validade: três limitações, em texto curto (corpus pequeno e feito pelo autor, áudios sintéticos com ID3 e plataforma única). O parágrafo retirado em 19/11 serviu de base;
   - Conclusão: os parágrafos de objetivos e de resultados viraram um só, que retoma os objetivos (i) a (v) com o achado de cada um. O texto caiu de 1.419 para 960 caracteres, para caber no limite de 16 páginas;
+  - Limite de 16 páginas (Regulamento, Art. 4º), testado no Overleaf: a versão com as mudanças acima dava 17 páginas e resumo com 11 linhas. Ajustes:
+    - Tabela 1: a tentativa de condensar a tabela em 5 linhas foi descartada, porque ela ficou mais alta e o layout piorou. A tabela voltou ao formato da banca. Só mudou o posicionamento: o bloco fica logo abaixo do título de 3.2, Ambiente e ferramentas, com [H], para a tabela aparecer dentro da seção das ferramentas e antes do parágrafo que a cita. Com [!htbp] no lugar original, ela ficava sozinha numa página e o artigo ia para 17 páginas;
+    - Seção 2.4: saiu a frase sobre Harichandran et al., Li et al. e Reedy, que a banca considerou pouco relacionados ao tema; as três referências saíram da lista;
+    - Resumo: "Em um corpus de 60 variantes" passou a "Em 60 variantes", "primeiro marcador de fim" a "primeiro marcador" e o fecho a "Interpretar a estrutura do formato é necessário para distinguir o anexo de estruturas legítimas";
+    - Resultado no Overleaf: 16 páginas, resumo e abstract com 10 linhas cada, Tabela 1 na página 5, dentro de 3.2; Tabelas 2, 6 e 7 nas mesmas páginas da versão da banca (6 e 11). Referências: 49.
 - Toda citação tem entrada no `.bib`, e toda entrada é citada. A compilação é feita no Overleaf (`paper/overleaf_versao-final.zip`).
 
 ### Repositório público
