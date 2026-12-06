@@ -17,7 +17,7 @@
   - Garfinkel (2007a): páginas 77–84, mês e endereço permanente no repositório da Naval Postgraduate School (hdl.handle.net/10945/44248). As páginas coincidem em várias citações revisadas por pares (por exemplo, Forensic Science International e ACM);
   - Santos Junior et al. (2026), trabalho do orientador: incluído só na lista de referências, com `\nocite`, como pedido.
   - Resumo e abstract: entraram o resultado das 60 mensagens de e-mail e o do EXP005. Para manter o limite de 10 linhas do modelo, o resumo ficou com 780 caracteres, contra 781 antes, e o abstract com 770, contra 735;
-  - Nova subseção 5.6, Ameaças à validade: retoma o parágrafo retirado em 19/11, atualizado com os pontos da banca (cinco limpos por formato, mesmo autor no corpus e no analisador, fotos reais não avaliadas, linhas de base e plataforma única);
+  - Nova subseção 5.6, Ameaças à validade: três limitações, em texto curto (corpus pequeno e feito pelo autor, áudios sintéticos com ID3 e plataforma única). O parágrafo retirado em 19/11 serviu de base;
   - Conclusão: novo parágrafo que retoma os objetivos específicos (i) a (v) um a um;
 - Toda citação tem entrada no `.bib`, e toda entrada é citada. A compilação é feita no Overleaf (`paper/overleaf_versao-final.zip`).
 
