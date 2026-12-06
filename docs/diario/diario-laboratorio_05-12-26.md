@@ -1,0 +1,41 @@
+# Diário de Laboratório — 05/12/2026
+
+## O que foi feito
+
+### Resultado da banca (04/12/2026)
+- Nota: 45 de 50 (faixa de 44 a 46). O parecer separa pontos para a versão final e sugestões para publicação.
+- Orientação do orientador para a versão final: fazer os ajustes mais básicos, mudar o título e aplicar o fundamento do termo "esteganografia".
+
+### Versão final do artigo (`paper/versao-final/`)
+- `paper/versao-1/` foi mantida como a versão apresentada à banca.
+- Alterações:
+  - título: "Estudo de Aspectos da Esteganografia como Técnica Anti-Forense para Ocultação de Áudio em Arquivos de Imagem e Documentos";
+  - Seção 2.2: frase sobre a ocultação por obscuridade estrutural, com citação de Sloan e Hernandez-Castro (2015), que analisam ferramentas que injetam dados após o fim do arquivo (*EOF injection*);
+  - Seção 2.4: frase sobre a ABNT NBR ISO/IEC 27037 e a ISO/IEC 27042;
+  - Seção 4: frase com o repositório público do laboratório;
+  - Discussão: retirada a frase que ligava os resultados a Reedy (2023), que a banca considerou forçada. Reedy continua citado na Seção 2.4;
+  - Garfinkel (2007a): mês e identificador DTIC ADA576161. As páginas não foram confirmadas em fonte primária.
+- Toda citação tem entrada no `.bib`, e toda entrada é citada. A compilação é feita no Overleaf (`paper/overleaf_versao-final.zip`).
+
+### Repositório público
+- `github.com/pedroarlves/TCC2-esteganografia-eof`, com o laboratório, o código do professor, os PDFs institucionais e a versão final do artigo.
+- Ficaram fora: o EXP006 (fora do escopo do artigo), a preparação da apresentação e as versões intermediárias do artigo.
+- O `.gitattributes` desliga a conversão de fim de linha. Os 189 SHA-256 de `manifests/hashes.csv` conferem com os arquivos do repositório.
+
+## Softwares utilizados
+| Software | Versão | Uso |
+|---|---|---|
+| Git | (Windows) | Repositório novo |
+| GitHub CLI (gh) | (Windows) | Criação do repositório público |
+| Python (`hashlib`, `zipfile`) | 3.15 | Conferência dos SHA-256 e pacote do Overleaf |
+
+## Referências
+- Sloan, T.; Hernandez-Castro, J. (2015). Forensic Analysis of Video Steganography Tools. *PeerJ Computer Science*, 1, e7. DOI: 10.7717/peerj-cs.7.
+- ABNT NBR ISO/IEC 27037:2013. Diretrizes para identificação, coleta, aquisição e preservação de evidência digital.
+- ISO/IEC 27042:2015. Guidelines for the analysis and interpretation of digital evidence.
+- Garfinkel, S. L. (2007). Anti-Forensics: Techniques, Detection and Countermeasures. ICIW, Monterey. DTIC ADA576161.
+
+## Próximos passos
+- Compilar a versão final no Overleaf e conferir as páginas.
+- Corrigir a mediana do PNG no EXP004 para 0,3 ms, conforme o diário de 27/11, se o orientador concordar.
+- Enviar a versão final ao orientador para validação e autorização da entrega.
