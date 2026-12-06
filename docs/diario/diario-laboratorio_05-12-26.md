@@ -10,7 +10,7 @@
 - `paper/versao-1/` foi mantida como a versão apresentada à banca.
 - Alterações:
   - título: "Estudo de Aspectos da Esteganografia como Técnica Anti-Forense para Ocultação de Áudio em Arquivos de Imagem e Documentos";
-  - Seção 2.2: justificativa do termo esteganografia pelo propósito, a comunicação em que a própria existência da mensagem é secreta (Fridrich, 2009, p. 3; Sloan e Hernandez-Castro, 2015), e não pela técnica de inserção. Sloan e Hernandez-Castro (2015) identificam a *EOF injection* como um dos três algoritmos de inserção usados por ferramentas de esteganografia de vídeo, embora insegura. A expressão "obscuridade estrutural" foi descartada por não ter base na literatura;
+  - Seção 2.2: o termo esteganografia passa a ser justificado pelo propósito, a comunicação em que a própria existência da mensagem é secreta (Fridrich, 2009, p. 3), e não pela técnica de inserção. A expressão "obscuridade estrutural" foi descartada por não ter base na literatura. Sloan e Hernandez-Castro (2015) também foram retirados, porque classificam a EOF injection como insegura e isso poderia ser lido como descrédito ao tema. Conferência no livro de Fridrich (prévia do Google Livros): p. 3 (definição); p. 9 (a propriedade mais importante é a indetectabilidade, e um sistema detectado é considerado "quebrado", não deixa de ser esteganografia); p. 49 (objetivo de embutir sem artefatos detectáveis; três arquiteturas: seleção, síntese e modificação do portador); p. 53 (modificação do portador, sem restrição ao acréscimo de bytes). Nenhuma contradição conclusiva encontrada; o livro não trata de dados anexados após o fim do arquivo;
   - Seção 2.4: frase sobre a ABNT NBR ISO/IEC 27037 e a ISO/IEC 27042;
   - Seção 4: frase com o repositório público do laboratório;
   - Discussão: retirada a frase que ligava os resultados a Reedy (2023), que a banca considerou forçada. Reedy continua citado na Seção 2.4;
@@ -31,7 +31,6 @@
 | Python (`hashlib`, `zipfile`) | 3.15 | Conferência dos SHA-256 e pacote do Overleaf |
 
 ## Referências
-- Sloan, T.; Hernandez-Castro, J. (2015). Forensic Analysis of Video Steganography Tools. *PeerJ Computer Science*, 1, e7. DOI: 10.7717/peerj-cs.7.
 - ABNT NBR ISO/IEC 27037:2013. Diretrizes para identificação, coleta, aquisição e preservação de evidência digital.
 - ISO/IEC 27042:2015. Guidelines for the analysis and interpretation of digital evidence.
 - Garfinkel, S. L. (2007). Anti-Forensics: Techniques, Detection and Countermeasures. ICIW, Monterey, pp. 77–84. http://hdl.handle.net/10945/44248.
