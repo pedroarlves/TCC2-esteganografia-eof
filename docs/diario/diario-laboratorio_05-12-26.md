@@ -37,5 +37,6 @@
 
 ## Próximos passos
 - Compilar a versão final no Overleaf e conferir as páginas.
-- Corrigir a mediana do PNG no EXP004 para 0,3 ms, conforme o diário de 27/11, se o orientador concordar.
+- Decisão: a mediana do PNG no EXP004 fica como está no artigo (0,2 ms), sem a correção sugerida no diário de 27/11.
+- Citar no artigo a referência do orientador (Santos Junior et al., 2026), pedida para a versão final.
 - Enviar a versão final ao orientador para validação e autorização da entrega.
